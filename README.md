@@ -114,6 +114,10 @@ the private Drewry repository in `private/` (or wherever `NARROWS_PRIVATE` point
 If you use Narrows in research, GitHub's *Cite this repository* button gives a ready reference
 ([`CITATION.cff`](CITATION.cff)).
 
+## Author
+
+Built by **Ethan Breysse**, MSc Supply Chain (SKEMA): [LinkedIn](https://www.linkedin.com/in/ethanbreysse) · [GitHub](https://github.com/ethan-breysse)
+
 ## License
 
 Code under the [MIT license](LICENSE). Data keeps the terms of its source.
