@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Narrows, please cite it as below."
+title: "Narrows: shipping chokepoint monitor and container freight forecasts"
+type: software
+authors:
+  - family-names: Breysse
+    given-names: Ethan
+repository-code: "https://github.com/readingthenarrows/Narrows"
+url: "https://readingthenarrows.github.io"
+license: MIT
+date-released: 2026-12-04
+keywords:
+  - supply chain
+  - maritime chokepoints
+  - container freight
+  - forecasting
+  - Red Sea
+  - Suez Canal
+  - Strait of Hormuz
+  - IMF PortWatch

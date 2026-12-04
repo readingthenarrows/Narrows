@@ -1,17 +1,31 @@
-# Narrows · Reading the chokepoints
+# Narrows · Shipping chokepoint monitor and container freight forecasts
+
+**Red Sea, Suez, Hormuz, Bab el-Mandeb, Malacca, Cape of Good Hope, Gibraltar: daily ship traffic,
+alerts, and public, timestamped forecasts of Asia–Europe container freight rates.**
 
 [![Daily data](https://github.com/readingthenarrows/Narrows/actions/workflows/daily.yml/badge.svg)](https://github.com/readingthenarrows/Narrows/actions/workflows/daily.yml)
 [![Prediction-market odds](https://github.com/readingthenarrows/Narrows/actions/workflows/odds.yml/badge.svg)](https://github.com/readingthenarrows/Narrows/actions/workflows/odds.yml)
 [![Tests](https://github.com/readingthenarrows/Narrows/actions/workflows/tests.yml/badge.svg)](https://github.com/readingthenarrows/Narrows/actions/workflows/tests.yml)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**English** · [Français](README.fr.md)
+**English** · [Français](README.fr.md) · [Website](https://readingthenarrows.github.io)
 
 Narrows watches ship traffic through six maritime chokepoints and forecasts what it means for
 Asia–Europe container freight, one and four weeks ahead. Every forecast is committed here before the
 outcome is known, then scored against reality and against a "nothing changes" baseline.
 
 - Website: [readingthenarrows.github.io](https://readingthenarrows.github.io) (launch planned for 17 December 2026)
-- Weekly locked forecasts start in January 2027.
+- Weekly locked forecasts start in January 2027. **Star or watch the repository** to follow them.
+
+### Who it is for
+
+- **Procurement and supply chain teams** importing from Asia: is a disruption at Suez or Hormuz about
+  to move my landed cost or lead time?
+- **Freight and commodity analysts**: an open, reproducible dataset of chokepoint transits since 2019,
+  with a normal per week of the year and alert levels.
+- **Forecasting and data science**: a walk-forward backtest with a proper scoring rule (RPS), honest
+  baselines, and a public track record including misses.
 
 ## How it works
 
@@ -94,6 +108,11 @@ python -m pytest -q tests
 
 The full daily run also needs Google BigQuery credentials (`GCP_SA_KEY`, `GCP_PROJECT`) and a checkout of
 the private Drewry repository in `private/` (or wherever `NARROWS_PRIVATE` points).
+
+## Cite
+
+If you use Narrows in research, GitHub's *Cite this repository* button gives a ready reference
+([`CITATION.cff`](CITATION.cff)).
 
 ## License
 
