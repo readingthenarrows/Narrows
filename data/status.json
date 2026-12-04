@@ -78,12 +78,6 @@
     "ok": true,
     "rows": 1322
   },
-  "news_volume": {
-    "at": "2026-11-09T15:35:11Z",
-    "core": false,
-    "error": "HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22Red+Sea%22+OR+Houthi+OR+%22Bab+el-Mandeb%22+OR+%22Strait+of+Hormuz%22+OR+%22Taiwan+Strait%22%29+%28ship+OR+vessel+OR+tanker+OR+%22container+ship%22+OR+shipping%29+sourcelang%3Aenglish&mode=timelinevolraw&startdatetime=2019010100000",
-    "ok": false
-  },
   "portwatch_ports": {
     "at": "2026-12-04T10:44:07Z",
     "core": false,

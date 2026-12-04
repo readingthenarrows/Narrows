@@ -39,8 +39,12 @@ KEYS = ["date", "route"]
 def from_akshare() -> pd.DataFrame:
     import akshare as ak
 
+    # akshare renamed drewry_wci_index to index_wci_drewry in 1.20.45; keep both so a pinned or newer
+    # version both work
+    wci = getattr(ak, "index_wci_drewry", None) or ak.drewry_wci_index
+
     def one(route: str, symbol: str) -> pd.DataFrame:
-        df = ak.drewry_wci_index(symbol=symbol)
+        df = wci(symbol=symbol)
         df = df.rename(columns={df.columns[0]: "date", df.columns[1]: "usd_per_40ft"})
         df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
         df["route"] = route
