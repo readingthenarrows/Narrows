@@ -1,61 +1,61 @@
 {
-  "_last_run": "2026-12-04T10:41:01Z",
+  "_last_run": "2026-12-04T10:44:24Z",
   "alerts": {
-    "at": "2026-12-04T10:40:53Z",
+    "at": "2026-12-04T10:44:17Z",
     "core": false,
     "ok": true,
     "rows": 2472
   },
   "bunker": {
-    "at": "2026-12-04T10:40:52Z",
+    "at": "2026-12-04T10:44:16Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-04T10:40:53Z",
+    "at": "2026-12-04T10:44:16Z",
     "core": false,
     "ok": true,
     "rows": 1
   },
   "drewry": {
-    "at": "2026-12-04T10:39:08Z",
+    "at": "2026-12-04T10:42:52Z",
     "core": true,
     "ok": true,
     "rows": 5
   },
   "drewry_press": {
-    "at": "2026-12-04T10:39:39Z",
+    "at": "2026-12-04T10:43:12Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-04T10:40:53Z",
+    "at": "2026-12-04T10:44:16Z",
     "core": false,
     "ok": true,
     "rows": 3480
   },
   "ec_futures": {
-    "at": "2026-12-04T10:40:16Z",
+    "at": "2026-12-04T10:43:41Z",
     "core": true,
     "ok": true,
     "rows": 797
   },
   "harpex": {
-    "at": "2026-12-04T10:40:52Z",
+    "at": "2026-12-04T10:44:15Z",
     "core": false,
     "ok": true,
     "rows": 4
   },
   "markets": {
-    "at": "2026-12-04T10:40:44Z",
+    "at": "2026-12-04T10:44:08Z",
     "core": true,
     "ok": true,
     "rows": 78
   },
   "news_articles": {
-    "at": "2026-12-04T10:40:47Z",
+    "at": "2026-12-04T10:44:11Z",
     "core": false,
     "ok": true,
     "rows": 58
@@ -67,7 +67,7 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-04T10:40:49Z",
+    "at": "2026-12-04T10:44:13Z",
     "core": false,
     "ok": true,
     "rows": 1104
@@ -85,19 +85,19 @@
     "ok": false
   },
   "portwatch_ports": {
-    "at": "2026-12-04T10:40:43Z",
+    "at": "2026-12-04T10:44:07Z",
     "core": false,
     "ok": true,
     "rows": 135
   },
   "portwatch_straits": {
-    "at": "2026-12-04T10:40:16Z",
+    "at": "2026-12-04T10:43:42Z",
     "core": true,
     "ok": true,
     "rows": 136
   },
   "prediction_markets": {
-    "at": "2026-12-04T10:41:01Z",
+    "at": "2026-12-04T10:44:24Z",
     "core": false,
     "ok": true,
     "rows": 651
