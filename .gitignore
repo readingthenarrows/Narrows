@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+# checkout of the private repository readingthenarrows/narrows-data (Drewry data)
+private/

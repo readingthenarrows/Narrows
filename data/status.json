@@ -1,0 +1,105 @@
+{
+  "_last_run": "2026-12-04T09:06:15Z",
+  "alerts": {
+    "at": "2026-12-04T07:31:10Z",
+    "core": false,
+    "ok": true,
+    "rows": 2472
+  },
+  "bunker": {
+    "at": "2026-12-04T07:31:09Z",
+    "core": false,
+    "ok": true,
+    "rows": 2
+  },
+  "cancelled_sailings": {
+    "at": "2026-12-04T07:31:10Z",
+    "core": false,
+    "ok": true,
+    "rows": 1
+  },
+  "drewry": {
+    "at": "2026-12-04T07:28:31Z",
+    "core": true,
+    "ok": true,
+    "rows": 5
+  },
+  "drewry_press": {
+    "at": "2026-12-04T07:29:00Z",
+    "core": false,
+    "ok": true,
+    "rows": 233
+  },
+  "drewry_weekly": {
+    "at": "2026-12-04T07:31:10Z",
+    "core": false,
+    "ok": true,
+    "rows": 3480
+  },
+  "ec_futures": {
+    "at": "2026-12-04T07:29:34Z",
+    "core": true,
+    "ok": true,
+    "rows": 796
+  },
+  "harpex": {
+    "at": "2026-12-04T07:31:09Z",
+    "core": false,
+    "ok": true,
+    "rows": 4
+  },
+  "markets": {
+    "at": "2026-12-04T07:31:01Z",
+    "core": true,
+    "ok": true,
+    "rows": 76
+  },
+  "news_articles": {
+    "at": "2026-12-04T07:31:04Z",
+    "core": false,
+    "ok": true,
+    "rows": 28
+  },
+  "news_events_history": {
+    "at": "2026-11-10T09:51:52Z",
+    "core": false,
+    "ok": true,
+    "rows": 145274
+  },
+  "news_events_recent": {
+    "at": "2026-12-04T07:31:07Z",
+    "core": false,
+    "ok": true,
+    "rows": 1102
+  },
+  "news_recent_15d": {
+    "at": "2026-11-10T09:52:28Z",
+    "core": true,
+    "ok": true,
+    "rows": 1322
+  },
+  "news_volume": {
+    "at": "2026-11-09T15:35:11Z",
+    "core": false,
+    "error": "HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22Red+Sea%22+OR+Houthi+OR+%22Bab+el-Mandeb%22+OR+%22Strait+of+Hormuz%22+OR+%22Taiwan+Strait%22%29+%28ship+OR+vessel+OR+tanker+OR+%22container+ship%22+OR+shipping%29+sourcelang%3Aenglish&mode=timelinevolraw&startdatetime=2019010100000",
+    "ok": false
+  },
+  "portwatch_ports": {
+    "at": "2026-12-04T07:31:00Z",
+    "core": false,
+    "ok": true,
+    "rows": 135
+  },
+  "portwatch_straits": {
+    "at": "2026-12-04T07:29:34Z",
+    "core": true,
+    "ok": true,
+    "rows": 136
+  },
+  "prediction_markets": {
+    "at": "2026-12-04T09:06:15Z",
+    "core": true,
+    "ok": true,
+    "rows": 603
+  }
+}
