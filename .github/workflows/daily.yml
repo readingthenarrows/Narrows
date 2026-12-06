@@ -39,6 +39,12 @@ jobs:
         id: collect
         run: python scripts/collect.py daily
         continue-on-error: true
+      - name: Weekly forecasts (Thursday run, or by hand)
+        if: github.event.schedule == '30 15 * * 4' || github.event_name == 'workflow_dispatch'
+        run: |
+          python scripts/forecast_week.py
+          python scripts/traffic_week.py
+        continue-on-error: true
       - name: Export Power BI workbook (private, contains Drewry)
         run: python scripts/export_powerbi.py
         continue-on-error: true
