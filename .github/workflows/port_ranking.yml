@@ -1,0 +1,31 @@
+name: Port ranking
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python scripts/port_ranking.py 2025
+      - name: Commit
+        run: |
+          git config user.name "narrows-bot"
+          git config user.email "narrows-bot@users.noreply.github.com"
+          git add data/clean/port_ranking.csv
+          git diff --cached --quiet || git commit -m "data: port ranking (PortWatch container calls)"
+          git pull --rebase -X theirs
+          git push

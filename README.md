@@ -15,7 +15,7 @@ Narrows watches ship traffic through six maritime chokepoints and forecasts what
 Asia–Europe container freight, one and four weeks ahead. Every forecast is committed here before the
 outcome is known, then scored against reality and against a "nothing changes" baseline.
 
-- Website: [readingthenarrows.github.io](https://readingthenarrows.github.io) (launch planned for 17 December 2026)
+- Website: [readingthenarrows.github.io](https://readingthenarrows.github.io) (launch planned for 15 December 2026)
 - Weekly locked forecasts start in January 2027. **Star or watch the repository** to follow them.
 
 ### Who it is for

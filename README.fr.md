@@ -6,7 +6,7 @@ Narrows suit le trafic des navires dans six détroits maritimes et prévoit ce q
 fret conteneur Asie–Europe, à une et à quatre semaines. Chaque prévision est enregistrée ici avant de
 connaître le résultat, puis notée face à la réalité et face à une référence « rien ne change ».
 
-- Site : [readingthenarrows.github.io](https://readingthenarrows.github.io) (mise en ligne prévue le 17 décembre 2026)
+- Site : [readingthenarrows.github.io](https://readingthenarrows.github.io) (mise en ligne prévue le 15 décembre 2026)
 - Les prévisions hebdomadaires verrouillées commencent en janvier 2027.
 
 ## Fonctionnement
