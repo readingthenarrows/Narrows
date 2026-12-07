@@ -4,6 +4,8 @@ Public ArcGIS FeatureServer, max 1000 records per request, so we page with resul
 """
 from __future__ import annotations
 
+import time
+
 import pandas as pd
 
 from ..common import CLEAN, HISTORY_START, get, log, merge_csv, session
@@ -31,7 +33,15 @@ def _fetch(url: str, where: str, fields: str, order: bool = True) -> pd.DataFram
         params = {"where": where, "outFields": fields, "resultOffset": offset, "resultRecordCount": 1000, "f": "json"}
         if order:
             params["orderByFields"] = "date ASC"
-        js = get(url, params=params, sess=sess).json()
+        for attempt in range(4):
+            js = get(url, params=params, sess=sess).json()
+            err = js.get("error")
+            # ArcGIS shares a per-minute quota: on 429, wait for the window to reset and retry
+            if err and err.get("code") == 429 and attempt < 3:
+                log.warning("PortWatch quota hit, waiting 65 s (try %d/3)", attempt + 1)
+                time.sleep(65)
+                continue
+            break
         if "error" in js:
             raise RuntimeError(js["error"])
         feats = js.get("features", [])
