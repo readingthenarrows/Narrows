@@ -1,0 +1,601 @@
+rank,portname,country,container_calls_2025
+1,"Singapore","Singapore",14530
+2,"Shanghai","China",13530
+3,"Hong Kong","Hong Kong SAR",12544
+4,"Ningbo","China",12313
+5,"Busan","Korea",11744
+6,"Qingdao Port","China",8110
+7,"Port Klang","Malaysia",7797
+8,"Guangzhou (Nansha)","China",7049
+9,"Kaohsiung","Taiwan Province of China",6765
+10,"Rotterdam","The Netherlands",6574
+11,"Xiamen","China",5506
+12,"Saigon","Vietnam",5313
+13,"Jebel Ali","United Arab Emirates",5125
+14,"Laem Chabang","Thailand",5011
+15,"Yokohama","Japan",4990
+16,"Shanghai (Yangshan)","China",4782
+17,"Mawan","China",4770
+18,"Tokyo","Japan",4680
+19,"Antwerp","Belgium",4669
+20,"Tanjung Priok","Indonesia",4559
+21,"Cat Lai (Saigon New Port)","Vietnam",4167
+22,"Kobe","Japan",4102
+23,"Tianjin Xin Gang","China",3931
+24,"Tanjung Pelepas","Malaysia",3893
+25,"Hai Phong","Vietnam",3854
+26,"Nagoya","Japan",3691
+27,"Yantian","China",3597
+28,"Hamburg","Germany",3491
+29,"Tangier-Mediterranean","Morocco",3394
+30,"Colombo","Sri Lanka",3387
+31,"Shekou (Shenzhen)","China",3244
+32,"Osaka","Japan",3242
+33,"Surabaya","Indonesia",3005
+34,"Gwangyang (Kwangyang)","Korea",2923
+35,"Manila","Philippines",2859
+36,"Algeciras","Spain",2841
+37,"Dalian","China",2817
+38,"Valencia","Spain",2809
+39,"Bremerhaven","Germany",2699
+40,"Incheon","Korea",2674
+41,"Ambarli","Türkiye",2648
+42,"Piraeus","Greece",2438
+43,"Khalifa Port","United Arab Emirates",2428
+44,"Keelung","Taiwan Province of China",2410
+45,"Cartagena","Colombia",2405
+46,"Mundra","India",2367
+47,"Bangkok","Thailand",2336
+48,"New York-New Jersey","United States",2331
+49,"Santos","Brazil",2287
+50,"Mumbai-Jawaharlal Nehru (Nhava Sheva)","India",2212
+51,"Taichung","Taiwan Province of China",2170
+52,"Gresik","Indonesia",2023
+53,"Barcelona","Spain",2001
+54,"Los Angeles-Long Beach","United States",1934
+55,"Suzhou (Taicang)","China",1818
+56,"Nemrut Bay","Türkiye",1789
+57,"Kingston","Jamaica",1752
+58,"Balboa","Panama",1751
+59,"Le Havre","France",1714
+60,"Hakata","Japan",1661
+61,"Manzanillo","Panama",1661
+62,"Savannah","United States",1643
+63,"Jeddah","Saudi Arabia",1565
+64,"Cai Mep","Vietnam",1532
+65,"Genova","Italy",1515
+66,"Port Everglades","United States",1510
+67,"Las Palmas (de Gran Canaria)","Spain",1485
+68,"Gioia Tauro","Italy",1444
+69,"Mersin","Türkiye",1421
+70,"Marsaxlokk","Malta",1379
+71,"Callao","Peru",1364
+72,"Alexandria","Egypt",1361
+73,"Moji","Japan",1321
+74,"Chittagong","Bangladesh",1295
+75,"Charleston","United States",1269
+76,"Shimizu","Japan",1269
+77,"Qinzhou","China",1255
+78,"London Gateway","United Kingdom",1221
+79,"Siam Seaport","Thailand",1214
+80,"Port of Virginia","United States",1209
+81,"Dublin","Ireland",1187
+82,"Ashdod","Israel",1176
+83,"Puerto Barrios","Guatemala",1152
+84,"Casablanca","Morocco",1130
+85,"Klaipeda","Lithuania",1129
+86,"Taipei","Taiwan Province of China",1061
+87,"Lianyungang","China",1059
+88,"Da Nang","Vietnam",1057
+89,"Port Botany","Australia",1051
+90,"Haifa","Israel",1026
+91,"Melbourne","Australia",1007
+92,"Puerto Moin","Costa Rica",1004
+93,"Tema","Ghana",1003
+94,"Diliskelesi","Türkiye",1002
+95,"Vladivostok","Russian Federation",995
+96,"Oakland","United States",985
+97,"Southampton","United Kingdom",977
+98,"Guayaquil","Ecuador",975
+99,"Semarang","Indonesia",965
+100,"Leixoes","Portugal",958
+101,"Lome","Togo",956
+102,"Makassar","Indonesia",952
+103,"Gdansk","Poland",949
+104,"Abidjan","Côte d'Ivoire",945
+105,"Caucedo","Dominican Republic",943
+106,"Manzanillo","Mexico",939
+107,"Lazaro Cardenas","Mexico",938
+108,"Houston (US-TX)","United States",932
+109,"Fuzhou","China",927
+110,"Felixstowe","United Kingdom",909
+111,"Johor","Malaysia",909
+112,"Puerto Cortes","Honduras",907
+113,"Rio De Janeiro","Brazil",904
+114,"Tekirdag","Türkiye",899
+115,"Colon","Panama",895
+116,"Moerdijk","The Netherlands",889
+117,"Brisbane","Australia",886
+118,"Santa Cruz De Tenerife","Spain",886
+119,"Salalah","Oman",884
+120,"Gdynia","Poland",868
+121,"Miami","United States",852
+122,"El Dekheila","Egypt",842
+123,"Salerno","Italy",834
+124,"Hamad Port","Qatar",833
+125,"Gemlik","Türkiye",814
+126,"Serangoon Harbor","Singapore",807
+127,"Yarimca","Türkiye",802
+128,"Penang","Malaysia",801
+129,"Damietta","Egypt",795
+130,"Kâmpóng Saôm","Cambodia",790
+131,"Itajaí","Brazil",785
+132,"Hiroshima","Japan",780
+133,"Dammam","Saudi Arabia",776
+134,"Buenaventura","Colombia",766
+135,"Zeebrugge","Belgium",749
+136,"Sines","Portugal",748
+137,"Saint Petersburg","Russian Federation",744
+138,"Immingham","United Kingdom",743
+139,"Tauranga","New Zealand",740
+140,"Liverpool","United Kingdom",739
+141,"Durban","South Africa",733
+142,"Norfolk","United States",732
+143,"Rizhao","China",731
+144,"Philadelphia","United States",730
+145,"Ulsan","Korea",726
+146,"Veracruz","Mexico",722
+147,"Novorossiysk","Russian Federation",708
+148,"Lagos","Nigeria",703
+149,"Umm Qasr","Iraq",701
+150,"Riga","Latvia",700
+151,"Buenos Aires","Argentina",693
+152,"Djibouti","Djibouti",693
+153,"Port Saint Louis Du Rhone","France",689
+154,"Davao","Philippines",688
+155,"Baltimore","United States",685
+156,"Lisboa","Portugal",685
+157,"Belawan","Indonesia",684
+158,"Itapoa","Brazil",679
+159,"Dakar","Senegal",675
+160,"Jacksonville","United States",672
+161,"Chennai (Madras)","India",670
+162,"Halifax","Canada",666
+163,"Mombasa","Kenya",663
+164,"Yantai","China",660
+165,"Guangao","China",655
+166,"Paranaguá","Brazil",649
+167,"Freeport","The Bahamas",647
+168,"Wilhelmshaven","Germany",643
+169,"Limassol","Cyprus",641
+170,"Mizushima","Japan",635
+171,"Livorno","Italy",631
+172,"Yokkaichi","Japan",631
+173,"Karachi","Pakistan",630
+174,"Haina","Dominican Republic",625
+175,"Nanjing","China",622
+176,"Rio Grande","Brazil",618
+177,"Porto Di Lido-Venezia","Italy",615
+178,"Aarhus","Denmark",613
+179,"Vigo","Spain",613
+180,"Altamira","Mexico",612
+181,"Montevideo","Uruguay",609
+182,"Kotka","Finland",604
+183,"Alger","Algeria",601
+184,"Tilbury","United Kingdom",600
+185,"Yangon","Myanmar",598
+186,"Puerto San Antonio","Chile",594
+187,"Puerto Cristobal","Panama",581
+188,"Iskenderun","Türkiye",580
+189,"Göteborg","Sweden",579
+190,"Port of Sohar","Oman",572
+191,"Auckland","New Zealand",567
+192,"Point Noire","Republic of Congo",567
+193,"Puerto Quetzal","Guatemala",567
+194,"Teesport","United Kingdom",567
+195,"La Spezia","Italy",565
+196,"Derince (Izmit-Kocaeli)","Türkiye",556
+197,"Beirut","Lebanon",555
+198,"Helsinki","Finland",555
+199,"Zhoushan","China",552
+200,"Porto De Suape","Brazil",551
+201,"Wilmington, DE","United States",546
+202,"Naha","Japan",545
+203,"Koper","Slovenia",537
+204,"Sendai-Shiogama","Japan",526
+205,"Terneuzen","The Netherlands",526
+206,"Yangpu","China",526
+207,"Cochin (Kochi)","India",522
+208,"Thessaloníki","Greece",521
+209,"Trieste","Italy",509
+210,"Cebu","Philippines",508
+211,"Ravenna","Italy",503
+212,"Borusan","Türkiye",502
+213,"San Juan","Puerto Rico",501
+214,"Pecem","Brazil",500
+215,"Port Louis","Mauritius",498
+216,"Paita","Peru",490
+217,"Tuticorin","India",490
+218,"Banjarmasin","Indonesia",488
+219,"Napoli","Italy",488
+220,"Constantza","Romania",487
+221,"Cotonou","Benin",486
+222,"Dachan Bay","China",484
+223,"Aqaba","Jordan",483
+224,"Snurrevarden","Norway",482
+225,"Bilbao","Spain",481
+226,"Dunkirk","France",480
+227,"Tacoma","United States",455
+228,"Hull","United Kingdom",454
+229,"Zhapu","China",454
+230,"Bayuquan","China",452
+231,"Malaysia - Offshore Oil Terminal 5","Malaysia",450
+232,"Dar Es Salaam","Tanzania",446
+233,"Pontianak","Indonesia",443
+234,"Port De Salvador","Brazil",443
+235,"Samarinda","Indonesia",443
+236,"Muuga-Port of Tallinn","Estonia",438
+237,"El Sokhna","Egypt",435
+238,"Oslo","Norway",432
+239,"Misrata","Libya",428
+240,"Lae","Papua New Guinea",420
+241,"Port Said","Egypt",418
+242,"Montreal","Canada",416
+243,"Weihai","China",406
+244,"Wenzhou Huagang","China",406
+245,"Cape Town","South Africa",403
+246,"Helsingborg","Sweden",401
+247,"New Orleans","United States",399
+248,"Szczecin","Poland",397
+249,"Tokuyama","Japan",396
+250,"Fukuyama","Japan",395
+251,"Niigata","Japan",393
+252,"Ngqura","South Africa",387
+253,"Pyeongtaek","Korea",387
+254,"Rauma","Finland",385
+255,"Subic Bay","Philippines",380
+256,"Posorja","Ecuador",377
+257,"Bandar Shahid Rajaee","Iran",376
+258,"Nassau","The Bahamas",375
+259,"Cadiz","Spain",373
+260,"Balikpapan","Indonesia",372
+261,"Jubail","Saudi Arabia",372
+262,"Santa Marta","Colombia",370
+263,"Reykjavík","Iceland",368
+264,"Brunsbuettel","Germany",365
+265,"Setubal","Portugal",365
+266,"Alicante","Spain",364
+267,"Fawley","United Kingdom",364
+268,"Izmir","Türkiye",359
+269,"Port of Sabah","Malaysia",358
+270,"Zhenjiang New Area","China",356
+271,"Seattle","United States",355
+272,"Sharjah","United Arab Emirates",355
+273,"Cork","Ireland",351
+274,"Sitrah","Bahrain",349
+275,"Point Lisas","Trinidad and Tobago",345
+276,"Suzhou (Zhangjiagang)","China",344
+277,"Belfast","United Kingdom",342
+278,"General Santos","Philippines",341
+279,"Quanzhou","China",339
+280,"Kawasaki","Japan",338
+281,"Luanda","Angola",338
+282,"Shibushi","Japan",335
+283,"Thamesport","United Kingdom",335
+284,"Philipsburg","Sint Maarten",334
+285,"Yakacik","Türkiye",330
+286,"Malaga","Spain",328
+287,"Sekupang","Indonesia",324
+288,"Kuantan","Malaysia",318
+289,"Guangzhou (Huangpu)","China",316
+290,"Mobile","United States",314
+291,"Fremantle","Australia",313
+292,"Ajman","United Arab Emirates",306
+293,"Lyttelton","New Zealand",306
+294,"Vizhinjam","India",306
+295,"Tangshan (Jingtang)","China",305
+296,"Vostochnyy","Russian Federation",302
+297,"Wilmington, NC","United States",302
+298,"Puerto Caldera","Costa Rica",301
+299,"Vancouver","Canada",299
+300,"El Grao","Spain",297
+301,"Malamocco","Italy",294
+302,"Shuaiba","Kuwait",293
+303,"Buco","Philippines",291
+304,"Batangas City","Philippines",289
+305,"Bahia De Valparaiso","Chile",286
+306,"Port of Spain","Trinidad and Tobago",285
+307,"Quy Nhon","Vietnam",284
+308,"Stade","Germany",284
+309,"Bandar-E Pars Terminal","Iran",283
+310,"Port Est","Réunion",282
+311,"Ancona","Italy",281
+312,"Jiangyin","China",281
+313,"Honolulu","United States",279
+314,"Poti","Georgia",279
+315,"Onne","Nigeria",275
+316,"Manaus","Brazil",273
+317,"Kattupalli","India",272
+318,"Marseille","France",271
+319,"Muhammad Bin Qasim","Pakistan",267
+320,"Tomakomai","Japan",267
+321,"Barranquilla","Colombia",266
+322,"Napier","New Zealand",266
+323,"Rijeka","Croatia",266
+324,"Hazira","India",265
+325,"Yangzhou","China",262
+326,"Aden","Yemen",261
+327,"Noumea","New Caledonia",261
+328,"Mariel","Cuba",260
+329,"Ålesund","Norway",257
+330,"Kanazawa","Japan",257
+331,"Bitung","Indonesia",256
+332,"Brevik","Norway",254
+333,"Fredrikstad","Norway",253
+334,"Istanbul","Türkiye",252
+335,"Iquique","Chile",251
+336,"Tananger","Norway",251
+337,"Vado Ligure","Italy",251
+338,"Nouakchott","Mauritania",249
+339,"Jabal Az Zannah-Ruways","United Arab Emirates",246
+340,"La Guaira","Venezuela",246
+341,"Puerto Cabello","Venezuela",246
+342,"Bridgetown","Barbados",245
+343,"Port Moresby","Papua New Guinea",245
+344,"Rostock","Germany",244
+345,"Amsterdam","The Netherlands",243
+346,"Fushiki-Toyama","Japan",242
+347,"Grangemouth","United Kingdom",242
+348,"Mishima","Japan",242
+349,"Georgetown","Guyana",241
+350,"San Vicente","Chile",240
+351,"Shuwaikh","Kuwait",238
+352,"Bergen","Norway",236
+353,"Douala","Cameroon",236
+354,"Kolkata (Syama Prasad Mookerje Port)","India",236
+355,"Vlissingen","The Netherlands",236
+356,"Puerto Bolivar","Ecuador",233
+357,"Arrecife","Spain",232
+358,"Nantong","China",232
+359,"Oran","Algeria",230
+360,"Kendari","Indonesia",229
+361,"Burgas","Bulgaria",228
+362,"København","Denmark",227
+363,"Zhenjiang","China",226
+364,"Chu Lai","Vietnam",224
+365,"Palm Beach","United States",224
+366,"Beira","Mozambique",223
+367,"Cagliari","Italy",223
+368,"Matsuyama","Japan",223
+369,"Oita","Japan",222
+370,"Conakry","Guinea",221
+371,"Ensenada","Mexico",221
+372,"Norrköping","Sweden",221
+373,"Takamatsu","Japan",220
+374,"Bintulu","Malaysia",218
+375,"Saint John","Canada",218
+376,"Chancay","Peru",217
+377,"IJmuiden","The Netherlands",217
+378,"Suva","Fiji",215
+379,"Gävle","Sweden",214
+380,"Huelva","Spain",214
+381,"Rada De Arica","Chile",214
+382,"Fredericia","Denmark",212
+383,"Visakhapatnam","India",211
+384,"Donggala","Indonesia",208
+385,"Muara","Brunei Darussalam",208
+386,"Jinzhou","China",207
+387,"Walvis Bay","Namibia",207
+388,"Zhuhai","China",207
+389,"Montoir","France",205
+390,"San Pedro","Côte d'Ivoire",205
+391,"Santander","Spain",205
+392,"Plaquemines","United States",204
+393,"Hibikinada","Japan",202
+394,"Ponta Delgada","Portugal",202
+395,"Kristiansand","Norway",200
+396,"Port Au Prince","Haiti",198
+397,"Benghazi","Libya",196
+398,"Boston","United States",194
+399,"Otago","New Zealand",194
+400,"Weifang Port","China",194
+401,"Larvik","Norway",193
+402,"Gijon","Spain",192
+403,"Toamasina","Madagascar",192
+404,"Weitou","China",191
+405,"Tampa Port","United States",190
+406,"Marcus Hook","United States",189
+407,"Sagunto","Spain",188
+408,"Hitachi","Japan",187
+409,"Kandla","India",185
+410,"Agadir","Morocco",184
+411,"Moss","Sweden",184
+412,"Taboguilla","Panama",184
+413,"Willemstad","Curaçao",184
+414,"Port Elizabeth","South Africa",183
+415,"Charlotte","United States Virgin Islands",182
+416,"Corinto","Nicaragua",182
+417,"Matadi","Democratic Republic of the Congo",182
+418,"Pipavav Port","India",182
+419,"King Abdullah Port","Saudi Arabia",181
+420,"Lautoka","Fiji",181
+421,"Pointe A Pitre","Guadeloupe",179
+422,"Ambon, Molucas","Indonesia",177
+423,"Valletta","Malta",177
+424,"Imabari","Japan",176
+425,"Oranjestad-Barcadera","Aruba",175
+426,"Limetree Bay","United States Virgin Islands",174
+427,"Halmstad","Sweden",173
+428,"Kuching","Malaysia",173
+429,"New Mangalore","India",173
+430,"Swinoujscie","Poland",173
+431,"Dongguan","China",172
+432,"Iwakuni","Japan",172
+433,"Mina Saqr","United Arab Emirates",172
+434,"Freetown","Sierra Leone",170
+435,"Palermo","Italy",170
+436,"Prince Rupert","Canada",168
+437,"Akita","Japan",166
+438,"Ghent","Belgium",166
+439,"Fort De France","Martinique",165
+440,"Freeport (US-FL)","United States",163
+441,"Georgetown","Cayman Islands",163
+442,"Nacala","Mozambique",163
+443,"Sakai","Japan",163
+444,"Huanghua","China",161
+445,"Qiwei","China",161
+446,"Apra Harbor","Guam",159
+447,"Papeete","French Polynesia",159
+448,"Castries","St.  Lucia",158
+449,"Greenock","United Kingdom",158
+450,"Port Hueneme","United States",157
+451,"Port De Kribi","Cameroon",156
+452,"Korsakov","Russian Federation",155
+453,"Lekki","Nigeria",155
+454,"Paramaribo","Suriname",155
+455,"Hambantota","Sri Lanka",154
+456,"Maputo","Mozambique",153
+457,"Wellington","New Zealand",153
+458,"Zarate","Argentina",152
+459,"Anchorage","United States",151
+460,"Puerto Del Rosario","Spain",151
+461,"Stavanger","Norway",150
+462,"Funchal, Madeira","Portugal",146
+463,"Seville","Spain",146
+464,"Progreso","Mexico",144
+465,"Teluk Bayur","Indonesia",144
+466,"Zhanjiang","China",144
+467,"Tripoli","Libya",142
+468,"Berbera","Somalia",141
+469,"Imari","Japan",141
+470,"Durres","Albania",140
+471,"Famagusta","Cyprus",136
+472,"Annaba","Algeria",135
+473,"Chester","United States",135
+474,"Belize City","Belize",134
+475,"Cagayan de Oro","Philippines",134
+476,"Latakia","Syria",134
+477,"Vila Do Conde","Brazil",134
+478,"Bejaia","Algeria",133
+479,"Coronel","Chile",133
+480,"Tsuruga","Japan",132
+481,"Tunis","Tunisia",132
+482,"Hofu","Japan",131
+483,"Almeria","Spain",130
+484,"Monrovia","Liberia",130
+485,"Mostaganem","Algeria",129
+486,"Vitoria","Brazil",129
+487,"Kamarajar Port","India",128
+488,"Liepaja","Latvia",127
+489,"Port Sudan","Sudan",127
+490,"Chiba","Japan",126
+491,"Hachinohe","Japan",126
+492,"Porto de Itaguai","Brazil",126
+493,"Shidao Newport","China",126
+494,"Nghi Son","Vietnam",125
+495,"Sfax","Tunisia",125
+496,"Acajutla","El Salvador",124
+497,"Tg. Sorong","Indonesia",124
+498,"Waterford","Ireland",123
+499,"Imbituba","Brazil",121
+500,"Mogadishu","Somalia",121
+501,"Nelson","New Zealand",121
+502,"Mejillones","Chile",120
+503,"Gravesend","United Kingdom",117
+504,"New Westminster","Canada",116
+505,"Augusta","Italy",115
+506,"Tanjung Redeb","Indonesia",115
+507,"Thamshamm","Norway",115
+508,"Daesan","Korea",114
+509,"Manokwari Road","Indonesia",114
+510,"Haldia","India",113
+511,"Praia da Vitoria","Portugal",113
+512,"Dubai","United Arab Emirates",112
+513,"Hanko","Finland",112
+514,"Rosario","Argentina",112
+515,"Apia","Samoa",111
+516,"Khoms","Libya",111
+517,"Ishikariwan-Shinko","Japan",110
+518,"Saint George's","Grenada",109
+519,"Cartagena","Spain",108
+520,"Lirquen","Chile",108
+521,"Rabaul","Papua New Guinea",108
+522,"Port Manatee","United States",106
+523,"Amamapare","Indonesia",105
+524,"Qinhuangdao","China",105
+525,"Mikawa","Japan",103
+526,"Saint John's","Canada",103
+527,"Samsun","Türkiye",103
+528,"Kupang","Indonesia",102
+529,"Panjang","Indonesia",102
+530,"Ternate","Indonesia",101
+531,"Porto Grande","Cabo Verde",100
+532,"Takoradi","Ghana",100
+533,"Bristol","United Kingdom",99
+534,"Maizuru","Japan",99
+535,"Uturoa","French Polynesia",99
+536,"Porsgrunn","Norway",98
+537,"Port Owendo","Gabon",98
+538,"Civitavecchia","Italy",97
+539,"Djupviken","Norway",97
+540,"Mo i Rana","Norway",97
+541,"Pohang","Korea",97
+542,"Thathong","Thailand",97
+543,"Villagarcia De Arosa","Spain",97
+544,"Gulfport","United States",96
+545,"Honiara","Solomon Islands",96
+546,"Medway","United Kingdom",96
+547,"Skikda (Port Methanier)","Algeria",96
+548,"Västerås","Sweden",95
+549,"Komatsushima","Japan",94
+550,"Lingkas","Indonesia",94
+551,"Sakai-Semboku","Japan",93
+552,"Jayapura","Indonesia",92
+553,"Kalundborg","Denmark",92
+554,"Macau","Macao SAR",92
+555,"Porto Da Praia","Cabo Verde",92
+556,"Murmansk","Russian Federation",91
+557,"Dutch Harbor","United States",89
+558,"Banjul","The Gambia",87
+559,"Petropavlovsk-Kamchatskiy","Russian Federation",87
+560,"Kristiansund","Norway",86
+561,"Port of Saint John's","Antigua and Barbuda",85
+562,"Antofagasta","Chile",84
+563,"Bata","Equatorial Guinea",84
+564,"Malabo","Equatorial Guinea",84
+565,"Tawau","Malaysia",84
+566,"Brake","Germany",83
+567,"Iloilo","Philippines",83
+568,"Måløy","Norway",83
+569,"Nordenham","Germany",83
+570,"Södertälje","Sweden",83
+571,"Bashayer","Sudan",81
+572,"Kodiak","United States",81
+573,"Marin","Spain",81
+574,"Årdalstangen","Norway",80
+575,"Figueira Da Foz","Portugal",79
+576,"Nouadhibou","Mauritania",79
+577,"Darwin","Australia",78
+578,"Victoria","Seychelles",78
+579,"Batumi","Georgia",77
+580,"Onahama","Japan",77
+581,"Tampico","Mexico",77
+582,"Biak","Indonesia",76
+583,"Bontang LNG Terminal","Indonesia",76
+584,"Khor Fakkan","United Arab Emirates",76
+585,"Kingstown","St.  Vincent and the Grenadines",76
+586,"Saipan","Northern Mariana Islands",76
+587,"Drammen","Norway",75
+588,"Magadan","Russian Federation",75
+589,"Naoetsu","Japan",75
+590,"Pasajes","Spain",75
+591,"Tallinn","Estonia",75
+592,"Ceuta","Spain",74
+593,"Pago Pago Harbor","American Samoa",74
+594,"Tripoli","Lebanon",74
+595,"Bari","Italy",73
+596,"Garston","United Kingdom",73
+597,"Merauke","Indonesia",73
+598,"Aveiro","Portugal",72
+599,"Tanjung Benete","Indonesia",72
+600,"Gunsan","Korea",71
