@@ -1,5 +1,5 @@
 {
-  "_last_run": "2026-12-07T15:08:57Z",
+  "_last_run": "2026-12-07T17:07:51Z",
   "alerts": {
     "at": "2026-12-07T13:03:20Z",
     "core": false,
@@ -91,9 +91,9 @@
     "rows": 112
   },
   "prediction_markets": {
-    "at": "2026-12-07T15:08:57Z",
+    "at": "2026-12-07T17:07:51Z",
     "core": true,
     "ok": true,
-    "rows": 751
+    "rows": 756
   }
 }
