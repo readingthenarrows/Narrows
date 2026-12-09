@@ -411,6 +411,7 @@ week_end,iso_year,iso_week,key,strait,n_total,n_container,normal,gap_pct,sigma_p
 2026-11-15,2026,46,bab_el_mandeb,Bab el-Mandeb Strait,25.6,4.4,54.4,-53.0,3.9,red,-2.7,-24.5
 2026-11-22,2026,47,bab_el_mandeb,Bab el-Mandeb Strait,27.0,5.3,57.3,-52.9,3.9,red,5.6,-33.7
 2026-11-29,2026,48,bab_el_mandeb,Bab el-Mandeb Strait,25.4,6.7,51.7,-50.8,3.9,red,-5.8,-32.1
+2026-12-06,2026,49,bab_el_mandeb,Bab el-Mandeb Strait,30.0,5.4,50.7,-40.8,3.9,red,18.0,-18.6
 2019-01-13,2019,2,cape,Cape of Good Hope,51.0,6.4,48.8,4.5,8.1,green,,
 2019-01-20,2019,3,cape,Cape of Good Hope,46.1,6.7,42.6,8.4,8.1,green,-9.5,
 2019-01-27,2019,4,cape,Cape of Good Hope,45.3,6.1,42.6,6.4,8.1,green,-1.9,
@@ -823,6 +824,7 @@ week_end,iso_year,iso_week,key,strait,n_total,n_container,normal,gap_pct,sigma_p
 2026-11-15,2026,46,cape,Cape of Good Hope,75.0,11.9,49.0,53.1,8.1,red,-3.7,-7.9
 2026-11-22,2026,47,cape,Cape of Good Hope,68.6,10.3,46.0,49.1,8.1,red,-8.6,-24.1
 2026-11-29,2026,48,cape,Cape of Good Hope,71.4,11.3,45.0,58.7,8.1,red,4.2,-22.5
+2026-12-06,2026,49,cape,Cape of Good Hope,69.1,10.0,42.1,64.1,8.1,red,-3.2,-18.5
 2019-01-13,2019,2,gibraltar,Gibraltar Strait,97.0,26.0,117.1,-17.1,4.6,red,,
 2019-01-20,2019,3,gibraltar,Gibraltar Strait,102.3,23.9,115.5,-11.4,4.6,orange,5.4,
 2019-01-27,2019,4,gibraltar,Gibraltar Strait,104.4,27.4,130.9,-20.2,4.6,red,2.1,
@@ -1235,6 +1237,7 @@ week_end,iso_year,iso_week,key,strait,n_total,n_container,normal,gap_pct,sigma_p
 2026-11-15,2026,46,gibraltar,Gibraltar Strait,123.7,28.9,110.4,12.0,4.6,orange,-9.0,-11.3
 2026-11-22,2026,47,gibraltar,Gibraltar Strait,125.7,33.4,135.1,-7.0,4.6,green,1.6,-12.1
 2026-11-29,2026,48,gibraltar,Gibraltar Strait,135.9,32.4,136.0,-0.1,4.6,green,8.1,1.6
+2026-12-06,2026,49,gibraltar,Gibraltar Strait,134.7,34.3,136.7,-1.5,4.6,green,-0.8,-1.8
 2019-01-13,2019,2,malacca,Malacca Strait,169.3,44.9,193.5,-12.5,2.7,red,,
 2019-01-20,2019,3,malacca,Malacca Strait,174.9,43.0,193.4,-9.6,2.7,red,3.3,
 2019-01-27,2019,4,malacca,Malacca Strait,170.0,42.6,189.6,-10.4,2.7,red,-2.8,
@@ -1647,6 +1650,7 @@ week_end,iso_year,iso_week,key,strait,n_total,n_container,normal,gap_pct,sigma_p
 2026-11-15,2026,46,malacca,Malacca Strait,229.9,61.9,173.0,32.9,2.7,red,-2.5,-6.8
 2026-11-22,2026,47,malacca,Malacca Strait,219.0,57.3,175.4,24.8,2.7,red,-4.7,-8.8
 2026-11-29,2026,48,malacca,Malacca Strait,214.3,59.9,165.9,29.2,2.7,red,-2.2,-4.5
+2026-12-06,2026,49,malacca,Malacca Strait,219.1,58.9,164.4,33.3,2.7,red,2.3,-9.2
 2019-01-13,2019,2,hormuz,Strait of Hormuz,54.6,7.0,62.2,-12.3,7.8,green,,
 2019-01-20,2019,3,hormuz,Strait of Hormuz,54.6,8.0,64.9,-15.9,7.8,orange,0.0,
 2019-01-27,2019,4,hormuz,Strait of Hormuz,54.9,7.0,67.9,-19.2,7.8,orange,0.5,
@@ -2059,6 +2063,7 @@ week_end,iso_year,iso_week,key,strait,n_total,n_container,normal,gap_pct,sigma_p
 2026-11-15,2026,46,hormuz,Strait of Hormuz,2.3,0.3,54.3,-95.8,7.8,red,-40.7,-97.1
 2026-11-22,2026,47,hormuz,Strait of Hormuz,2.7,0.3,50.0,-94.6,7.8,red,18.8,-95.5
 2026-11-29,2026,48,hormuz,Strait of Hormuz,1.7,0.1,53.9,-96.8,7.8,red,-36.8,-96.8
+2026-12-06,2026,49,hormuz,Strait of Hormuz,2.7,0.3,49.9,-94.6,7.8,red,58.3,-95.2
 2019-01-13,2019,2,suez,Suez Canal,48.9,15.3,59.4,-17.8,3.6,red,,
 2019-01-20,2019,3,suez,Suez Canal,47.3,16.6,60.2,-21.5,3.6,red,-3.2,
 2019-01-27,2019,4,suez,Suez Canal,52.0,16.1,61.5,-15.4,3.6,red,10.0,
@@ -2471,3 +2476,4 @@ week_end,iso_year,iso_week,key,strait,n_total,n_container,normal,gap_pct,sigma_p
 2026-11-15,2026,46,suez,Suez Canal,46.1,13.9,53.4,-13.6,3.6,red,3.9,2.5
 2026-11-22,2026,47,suez,Suez Canal,45.6,14.9,54.4,-16.3,3.6,red,-1.2,13.9
 2026-11-29,2026,48,suez,Suez Canal,42.1,13.7,53.4,-21.1,3.6,red,-7.5,-2.6
+2026-12-06,2026,49,suez,Suez Canal,47.6,16.6,55.3,-14.0,3.6,red,12.9,17.3
