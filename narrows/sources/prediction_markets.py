@@ -1,8 +1,12 @@
 """Prediction-market odds on chokepoints and shipping (Polymarket, Kalshi).
 
 Both venues expose public market data with no key. We only READ prices, to show them as
-data next to Narrows' own calls: no links, no betting. One snapshot per run is appended to
-data/clean/prediction_markets.csv so the history of each market's odds builds up over time.
+data next to Narrows' own calls: no links, no betting.
+
+Each run writes the full snapshot to data/clean/prediction_markets_latest.csv (what the site reads)
+and appends to the monthly history data/clean/prediction_markets/YYYY-MM.csv only the outcomes whose
+probability moved by at least 1 point since the last stored value, plus one full snapshot per day. This keeps every file
+far below GitHub's 50 MB warning.
 """
 from __future__ import annotations
 
@@ -11,7 +15,10 @@ import re
 
 import pandas as pd
 
-from ..common import CLEAN, get, log, merge_csv, now_utc, session
+from ..common import CLEAN, get, log, now_utc, session
+
+HIST = CLEAN / "prediction_markets"
+KEY = ["venue", "market_id", "outcome"]
 
 KEYWORDS = re.compile(
     r"hormuz|red sea|houthi|bab[ -]el[ -]mandeb|suez|strait|shipping|tanker|container ship|panama canal",
@@ -94,6 +101,36 @@ def snapshot() -> pd.DataFrame:
         raise RuntimeError("no prediction-market rows" + (f" ({'; '.join(errors)})" if errors else ""))
     df = pd.DataFrame(rows)
     df.insert(0, "taken_at", now_utc())
-    merge_csv(df, CLEAN / "prediction_markets.csv", ["taken_at", "venue", "market_id", "outcome"])
+    df.to_csv(CLEAN / "prediction_markets_latest.csv", index=False)
+    append_history(df)
     log.info("Prediction markets: %d rows (%s)", len(df), ", ".join(df["venue"].unique()))
     return df
+
+
+def _last_known() -> pd.DataFrame:
+    """Last stored probability per outcome, from the two most recent monthly files."""
+    files = sorted(HIST.glob("*.csv"))[-2:]
+    if not files:
+        return pd.DataFrame(columns=KEY + ["probability", "taken_at"])
+    h = pd.concat([pd.read_csv(f, dtype=str) for f in files], ignore_index=True)
+    return h.sort_values("taken_at").drop_duplicates(KEY, keep="last")[KEY + ["probability", "taken_at"]]
+
+
+def append_history(df: pd.DataFrame) -> int:
+    """Append changed outcomes (and a full snapshot on the first run of each UTC day) to the monthly file."""
+    HIST.mkdir(parents=True, exist_ok=True)
+    df = df.astype(str)
+    last = _last_known()
+    day = df["taken_at"].iloc[0][:10]
+    first_today = last.empty or not (last["taken_at"].str[:10] == day).any()
+    if first_today:
+        keep = df
+    else:
+        m = df.merge(last, on=KEY, how="left", suffixes=("", "_prev"))
+        p, q = pd.to_numeric(m["probability"], errors="coerce"), pd.to_numeric(m["probability_prev"], errors="coerce")
+        keep = df[(q.isna() | ((p - q).abs() >= 0.01)).to_numpy()]   # new outcome, or moved by 1 point or more
+    if keep.empty:
+        return 0
+    path = HIST / f"{day[:7]}.csv"
+    keep.to_csv(path, mode="a", header=not path.exists(), index=False)
+    return len(keep)

@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Data note: this license covers the code only. The files under data/ come from
-third-party sources (IMF PortWatch, INE, Yahoo Finance, GDELT, Polymarket,
-Kalshi, Harper Petersen, Ship & Bunker) and keep the terms of their source.
-Drewry World Container Index data is not included in this repository.

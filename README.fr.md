@@ -58,6 +58,6 @@ prévisions de ce dépôt gardent nos probabilités, la classe observée et les 
 
 ## Licence
 
-Code sous [licence MIT](LICENSE). Les données restent soumises aux conditions de leur source.
+Code sous [licence MIT](LICENSE). Les données restent soumises aux conditions de leur source : voir [DATA_LICENSE.md](DATA_LICENSE.md).
 
 *Information uniquement. Pas un conseil d'investissement, aucun pari.*

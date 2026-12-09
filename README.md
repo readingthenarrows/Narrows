@@ -120,6 +120,6 @@ Built by **Ethan Breysse**, MSc Supply Chain (SKEMA): [LinkedIn](https://www.lin
 
 ## License
 
-Code under the [MIT license](LICENSE). Data keeps the terms of its source.
+Code under the [MIT license](LICENSE). Data keeps the terms of its source: see [DATA_LICENSE.md](DATA_LICENSE.md).
 
 *Information only. Not investment advice, and no bets are placed.*

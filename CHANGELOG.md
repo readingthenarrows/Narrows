@@ -2,6 +2,12 @@
 
 Versions of the Narrows model and repository. Forecast records keep the model version that produced them.
 
+## 2026-12-09
+
+- Odds: `prediction_markets.csv` (20 MB, +3 MB a day) is replaced by `prediction_markets_latest.csv` (last snapshot) and monthly history files in `data/clean/prediction_markets/`, which keep an outcome only when its probability moves by 1 point or more, plus one full snapshot a day.
+- PortWatch: retries on ArcGIS quota errors (429).
+- `LICENSE` is now the plain MIT text; data terms moved to `DATA_LICENSE.md`.
+
 ## Unreleased
 
 - Public repository restarted on 4 December 2026 without any Drewry data in its history; Drewry
