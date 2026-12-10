@@ -1,64 +1,64 @@
 {
-  "_last_run": "2026-12-10T08:14:17Z",
+  "_last_run": "2026-12-10T17:00:48Z",
   "alerts": {
-    "at": "2026-12-10T08:14:09Z",
+    "at": "2026-12-10T17:00:41Z",
     "core": false,
     "ok": true,
     "rows": 2478
   },
   "bunker": {
-    "at": "2026-12-10T08:14:08Z",
+    "at": "2026-12-10T17:00:40Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-10T08:14:09Z",
+    "at": "2026-12-10T17:00:41Z",
     "core": false,
     "ok": true,
     "rows": 1
   },
   "drewry": {
-    "at": "2026-12-10T08:12:50Z",
+    "at": "2026-12-10T16:59:29Z",
     "core": true,
     "ok": true,
     "rows": 5
   },
   "drewry_press": {
-    "at": "2026-12-10T08:13:23Z",
+    "at": "2026-12-10T16:59:57Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-10T08:14:09Z",
+    "at": "2026-12-10T17:00:41Z",
     "core": false,
     "ok": true,
-    "rows": 3480
+    "rows": 3485
   },
   "ec_futures": {
-    "at": "2026-12-10T08:13:54Z",
+    "at": "2026-12-10T17:00:23Z",
     "core": true,
     "ok": true,
     "rows": 801
   },
   "harpex": {
-    "at": "2026-12-10T08:14:08Z",
+    "at": "2026-12-10T17:00:40Z",
     "core": false,
     "ok": true,
     "rows": 4
   },
   "markets": {
-    "at": "2026-12-10T08:14:01Z",
+    "at": "2026-12-10T17:00:32Z",
     "core": true,
     "ok": true,
-    "rows": 75
+    "rows": 78
   },
   "news_articles": {
-    "at": "2026-12-10T08:14:04Z",
+    "at": "2026-12-10T17:00:35Z",
     "core": false,
     "ok": true,
-    "rows": 30
+    "rows": 75
   },
   "news_events_history": {
     "at": "2026-11-10T09:51:52Z",
@@ -67,10 +67,10 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-10T08:14:06Z",
+    "at": "2026-12-10T17:00:38Z",
     "core": false,
     "ok": true,
-    "rows": 1093
+    "rows": 1097
   },
   "news_recent_15d": {
     "at": "2026-11-10T09:52:28Z",
@@ -79,21 +79,21 @@
     "rows": 1322
   },
   "portwatch_ports": {
-    "at": "2026-12-10T08:14:00Z",
+    "at": "2026-12-10T17:00:30Z",
     "core": false,
     "ok": true,
     "rows": 144
   },
   "portwatch_straits": {
-    "at": "2026-12-10T08:13:54Z",
+    "at": "2026-12-10T17:00:24Z",
     "core": true,
     "ok": true,
     "rows": 144
   },
   "prediction_markets": {
-    "at": "2026-12-10T08:14:17Z",
+    "at": "2026-12-10T17:00:48Z",
     "core": false,
     "ok": true,
-    "rows": 519
+    "rows": 555
   }
 }
