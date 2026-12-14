@@ -2,7 +2,7 @@ name: Prediction-market odds
 
 on:
   schedule:
-    - cron: "5 * * * *"   # every hour
+    - cron: "17,47 * * * *"   # twice an hour: GitHub skips many scheduled runs
   workflow_dispatch:
 
 permissions:
