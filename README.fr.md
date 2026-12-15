@@ -7,7 +7,8 @@ fret conteneur Asie–Europe, à une et à quatre semaines. Chaque prévision es
 connaître le résultat, puis notée face à la réalité et face à une référence « rien ne change ».
 
 - Site : [readingthenarrows.github.io](https://readingthenarrows.github.io) (mise en ligne prévue le 15 décembre 2026)
-- Les prévisions hebdomadaires verrouillées commencent en janvier 2027.
+- Les prévisions hebdomadaires verrouillées commencent le jeudi 17 décembre 2026 (modèle v0.2), dans
+  [`forecast_log.csv`](data/model/forecast_log.csv), notées dans [`forecast_scores.csv`](data/model/forecast_scores.csv).
 
 ## Fonctionnement
 
@@ -30,6 +31,15 @@ flowchart LR
 4. **Score.** Ranked probability score (RPS), comparé aux fréquences historiques de chaque classe.
 
 Les six détroits : Malacca, Ormuz, Bab el-Mandeb, Suez, le cap de Bonne-Espérance et Gibraltar.
+
+## Versions du modèle
+
+Chaque changement du modèle prend une version, listée dans [CHANGELOG.md](CHANGELOG.md). Une nouvelle version
+n'est adoptée que si elle bat la version en place sur l'historique ; les deux sont ensuite notées côte à côte.
+
+- **v0.1** (figée) : fret seul, testée sur l'historique. Son bilan reste dans [`data/model/archive/v0.1`](data/model/archive/v0.1).
+- **v0.2** (actuelle) : v0.1 plus les quatre prévisions de trafic, entraînée sur l'historique Drewry corrigé. Première prévision verrouillée le 17 déc. 2026.
+- **v0.3** (janvier 2027) : les news en entrée des prévisions de trafic, adoptées seulement si elles battent la v0.2.
 
 ## Test sur l'historique
 

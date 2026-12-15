@@ -234,7 +234,7 @@ def build(posts: list[dict] | None = None, known: pd.DataFrame | None = None) ->
     posts = crawl() if posts is None else posts
     if known is None:
         wci = pd.read_csv(CLEAN / "drewry_wci.csv", dtype={"usd_per_40ft": float})
-        known = wci[wci["source"].isin(["drewry_infogram", "drewry_page"])]  # values straight from Drewry
+        known = wci[wci["source"].isin(["drewry_infogram", "drewry_page", "correction:drewry_release"])]  # values straight from Drewry
     ref = {(d, r): float(v) for d, r, v in zip(known["date"], known["route"], known["usd_per_40ft"])}
 
     rows = []
@@ -365,6 +365,8 @@ def merge_into_wci() -> pd.DataFrame:
     press = press[[(d, r) not in have for d, r in zip(press["date"], press["route"])]]
     merged = pd.concat([wci, press], ignore_index=True).sort_values(["date", "route"])
     merged.to_csv(out, index=False)
+    from .drewry import apply_corrections
+    apply_corrections()
     log.info("Drewry press: %d values added to drewry_wci.csv", len(press))
     return press
 

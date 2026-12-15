@@ -34,6 +34,25 @@ EXTRA = {
 }
 OUT = PRIVATE_CLEAN / "drewry_wci.csv"
 KEYS = ["date", "route"]
+# Values where Drewry's chart contradicts Drewry's own weekly release (typos, a frozen week).
+# Kept in the private repository with the old value, the new one and the release URL.
+CORRECTIONS = PRIVATE_CLEAN / "drewry_corrections.csv"
+
+
+def apply_corrections() -> int:
+    """Overwrite chart values listed in drewry_corrections.csv. Run after every merge, since the
+    chart is read again each day and would bring the wrong values back."""
+    if not CORRECTIONS.exists() or not OUT.exists():
+        return 0
+    fix = pd.read_csv(CORRECTIONS, dtype=str)
+    wci = pd.read_csv(OUT, dtype=str)
+    key = wci["date"] + "|" + wci["route"]
+    new = dict(zip(fix["date"] + "|" + fix["route"], fix["usd_per_40ft"]))
+    hit = key.isin(new)
+    wci.loc[hit, "usd_per_40ft"] = key[hit].map(new)
+    wci.loc[hit, "source"] = "correction:drewry_release"
+    wci.to_csv(OUT, index=False)
+    return int(hit.sum())
 
 
 def from_akshare() -> pd.DataFrame:
@@ -129,4 +148,5 @@ def fetch() -> pd.DataFrame:
             log.warning("Drewry %s failed: %s", fn.__name__, e)
     if not got:
         raise RuntimeError("; ".join(errors))
+    log.info("Drewry: %d chart values corrected from Drewry releases", apply_corrections())
     return pd.concat(got, ignore_index=True)
