@@ -16,7 +16,9 @@ Asia–Europe container freight, one and four weeks ahead. Every forecast is com
 outcome is known, then scored against reality and against a "nothing changes" baseline.
 
 - Website: [readingthenarrows.github.io](https://readingthenarrows.github.io) (launch planned for 15 December 2026)
-- Weekly locked forecasts start in January 2027. **Star or watch the repository** to follow them.
+- Weekly locked forecasts start on Thursday 17 December 2026 (model v0.2), in
+  [`forecast_log.csv`](data/model/forecast_log.csv), scored in [`forecast_scores.csv`](data/model/forecast_scores.csv).
+  **Star or watch the repository** to follow them.
 
 ### Who it is for
 
@@ -48,6 +50,15 @@ flowchart LR
 4. **Score.** Ranked probability score (RPS), compared with the historical frequencies of each class.
 
 The six chokepoints: Malacca, Hormuz, Bab el-Mandeb, Suez, the Cape of Good Hope and Gibraltar.
+
+## Model versions
+
+Each change of the model gets a version, listed in [CHANGELOG.md](CHANGELOG.md). A new version is adopted
+only if it beats the current one on past data, and both are then scored side by side.
+
+- **v0.1** (frozen): freight only, tested on past data. Its record is kept in [`data/model/archive/v0.1`](data/model/archive/v0.1).
+- **v0.2** (current): v0.1 plus the four traffic forecasts, trained on corrected Drewry history. First locked forecast 17 Dec 2026.
+- **v0.3** (January 2027): news inputs for the traffic forecasts, adopted only if they beat v0.2.
 
 ## Backtest so far
 
