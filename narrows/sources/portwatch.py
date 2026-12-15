@@ -90,7 +90,19 @@ def chokepoints(start: str = HISTORY_START) -> pd.DataFrame:
 
 def ports(start: str = HISTORY_START) -> pd.DataFrame:
     """One request per port and year (at most 366 rows): this layer rejects deep pagination."""
-    from datetime import date as _date
+    from datetime import date as _date, timedelta as _td
+
+    path = CLEAN / "portwatch_ports.csv"
+    recent_call = (_date.today() - _date.fromisoformat(start)).days <= 90
+    if recent_call and path.exists():
+        last = pd.read_csv(path, usecols=["date"])["date"].max()
+        # PortWatch updates once a week (Tuesday): ports are context, so read them on Tuesday and
+        # Wednesday, or when our copy is more than 9 days old. Each port is one request on a quota
+        # shared with every PortWatch user.
+        if _date.today().weekday() not in (1, 2) and (_date.today() - _date.fromisoformat(last)).days <= 9:
+            log.info("PortWatch ports: up to date (last %s), skipped until Tuesday", last)
+            return pd.DataFrame()
+        start = max(start, (_date.fromisoformat(last) - _td(days=7)).isoformat())
 
     _start_budget()
     frames = []
