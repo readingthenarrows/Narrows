@@ -1,64 +1,64 @@
 {
-  "_last_run": "2026-12-14T13:16:42Z",
+  "_last_run": "2026-12-15T10:59:15Z",
   "alerts": {
-    "at": "2026-12-13T21:40:02Z",
+    "at": "2026-12-15T10:59:06Z",
     "core": false,
     "ok": true,
     "rows": 2478
   },
   "bunker": {
-    "at": "2026-12-13T21:40:01Z",
+    "at": "2026-12-15T10:59:05Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-13T21:40:02Z",
+    "at": "2026-12-15T10:59:06Z",
     "core": false,
     "ok": true,
     "rows": 1
   },
   "drewry": {
-    "at": "2026-12-13T21:38:56Z",
+    "at": "2026-12-15T10:48:13Z",
     "core": true,
     "ok": true,
     "rows": 5
   },
   "drewry_press": {
-    "at": "2026-12-13T21:39:26Z",
+    "at": "2026-12-15T10:48:44Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-13T21:40:02Z",
+    "at": "2026-12-15T10:59:06Z",
     "core": false,
     "ok": true,
     "rows": 3485
   },
   "ec_futures": {
-    "at": "2026-12-13T21:39:47Z",
+    "at": "2026-12-15T10:49:08Z",
     "core": true,
     "ok": true,
-    "rows": 802
+    "rows": 804
   },
   "harpex": {
-    "at": "2026-12-13T21:40:00Z",
+    "at": "2026-12-15T10:59:04Z",
     "core": false,
     "ok": true,
     "rows": 4
   },
   "markets": {
-    "at": "2026-12-13T21:39:54Z",
+    "at": "2026-12-15T10:58:56Z",
     "core": true,
     "ok": true,
-    "rows": 73
+    "rows": 78
   },
   "news_articles": {
-    "at": "2026-12-13T21:39:56Z",
+    "at": "2026-12-15T10:58:59Z",
     "core": false,
     "ok": true,
-    "rows": 38
+    "rows": 182
   },
   "news_events_history": {
     "at": "2026-11-10T09:51:52Z",
@@ -67,10 +67,10 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-13T21:39:58Z",
+    "at": "2026-12-15T10:59:02Z",
     "core": false,
     "ok": true,
-    "rows": 1092
+    "rows": 1091
   },
   "news_recent_15d": {
     "at": "2026-11-10T09:52:28Z",
@@ -79,21 +79,21 @@
     "rows": 1322
   },
   "portwatch_ports": {
-    "at": "2026-12-13T21:39:52Z",
+    "at": "2026-12-15T10:58:55Z",
     "core": false,
-    "ok": true,
-    "rows": 117
+    "error": "PortWatch ports returned no rows",
+    "ok": false
   },
   "portwatch_straits": {
-    "at": "2026-12-13T21:39:47Z",
+    "at": "2026-12-15T10:52:23Z",
     "core": true,
-    "ok": true,
-    "rows": 120
+    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (30565 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
+    "ok": false
   },
   "prediction_markets": {
-    "at": "2026-12-14T13:16:42Z",
-    "core": true,
+    "at": "2026-12-15T10:59:15Z",
+    "core": false,
     "ok": true,
-    "rows": 743
+    "rows": 695
   }
 }
