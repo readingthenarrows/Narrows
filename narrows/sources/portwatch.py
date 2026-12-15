@@ -26,6 +26,17 @@ PORTS = [
 ]
 
 
+# ArcGIS quota is shared with other users and can stay saturated for hours. Each source gets a
+# time budget so waiting on 429s can never eat the whole job (30 min) and block the other sources.
+BUDGET_S = 8 * 60
+_deadline = 0.0
+
+
+def _start_budget() -> None:
+    global _deadline
+    _deadline = time.monotonic() + BUDGET_S
+
+
 def _fetch(url: str, where: str, fields: str, order: bool = True) -> pd.DataFrame:
     sess = session()
     rows, offset = [], 0
@@ -37,7 +48,7 @@ def _fetch(url: str, where: str, fields: str, order: bool = True) -> pd.DataFram
             js = get(url, params=params, sess=sess).json()
             err = js.get("error")
             # ArcGIS shares a per-minute quota: on 429, wait for the window to reset and retry
-            if err and err.get("code") == 429 and attempt < 3:
+            if err and err.get("code") == 429 and attempt < 3 and time.monotonic() + 65 < _deadline:
                 log.warning("PortWatch quota hit, waiting 65 s (try %d/3)", attempt + 1)
                 time.sleep(65)
                 continue
@@ -66,6 +77,7 @@ def _names_clause(field: str, names: list[str]) -> str:
 
 
 def chokepoints(start: str = HISTORY_START) -> pd.DataFrame:
+    _start_budget()
     where = f"{_names_clause('portname', CHOKEPOINTS)} AND date >= DATE '{start}'"
     df = _fetch(CHOKEPOINTS_URL, where, "date,portid,portname,n_total,n_container,n_tanker,n_dry_bulk,capacity,capacity_container")
     if df.empty:
@@ -80,14 +92,23 @@ def ports(start: str = HISTORY_START) -> pd.DataFrame:
     """One request per port and year (at most 366 rows): this layer rejects deep pagination."""
     from datetime import date as _date
 
+    _start_budget()
     frames = []
+    # Short window (daily run): one request per port. Long window (backfill): one per port and year.
+    recent = (_date.today() - _date.fromisoformat(start)).days <= 90
+    years = [None] if recent else range(int(start[:4]), _date.today().year + 1)
+    quota_fails = 0
     for port in PORTS:
-        for year in range(int(start[:4]), _date.today().year + 1):
-            where = f"portname = '{port}' AND year = {year}"
+        if quota_fails >= 2:
+            log.warning("PortWatch ports: quota still exhausted, giving up for this run")
+            break
+        for year in years:
+            where = f"portname = '{port}' AND " + (f"date >= DATE '{start}'" if year is None else f"year = {year}")
             try:
                 part = _fetch(PORTS_URL, where, "*", order=False)
             except Exception as e:
-                log.warning("PortWatch port %s %d failed: %s", port, year, e)
+                log.warning("PortWatch port %s %s failed: %s", port, year or start, e)
+                quota_fails += "429" in str(e)
                 continue
             if not part.empty:
                 frames.append(part)
