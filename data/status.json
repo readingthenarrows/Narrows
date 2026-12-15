@@ -1,64 +1,64 @@
 {
-  "_last_run": "2026-12-15T10:59:59Z",
+  "_last_run": "2026-12-15T15:54:42Z",
   "alerts": {
-    "at": "2026-12-15T10:59:06Z",
+    "at": "2026-12-15T15:54:32Z",
     "core": false,
     "ok": true,
     "rows": 2478
   },
   "bunker": {
-    "at": "2026-12-15T10:59:05Z",
+    "at": "2026-12-15T15:54:20Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-15T10:59:06Z",
+    "at": "2026-12-15T15:54:32Z",
     "core": false,
-    "ok": true,
-    "rows": 1
+    "error": "HTTP 429 for https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker",
+    "ok": false
   },
   "drewry": {
-    "at": "2026-12-15T10:48:13Z",
+    "at": "2026-12-15T15:38:52Z",
     "core": true,
-    "ok": true,
-    "rows": 5
+    "error": "from_akshare: 'NoneType' object is not subscriptable; from_page: HTTP 429 for https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry",
+    "ok": false
   },
   "drewry_press": {
-    "at": "2026-12-15T10:48:44Z",
+    "at": "2026-12-15T15:39:26Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-15T10:59:06Z",
+    "at": "2026-12-15T15:54:32Z",
     "core": false,
     "ok": true,
     "rows": 3485
   },
   "ec_futures": {
-    "at": "2026-12-15T10:49:08Z",
+    "at": "2026-12-15T15:40:08Z",
     "core": true,
     "ok": true,
     "rows": 804
   },
   "harpex": {
-    "at": "2026-12-15T10:59:04Z",
+    "at": "2026-12-15T15:54:19Z",
     "core": false,
-    "ok": true,
-    "rows": 4
+    "error": "HTTPSConnectionPool(host='www.harperpetersen.com', port=443): Max retries exceeded with url: /harpex (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.harperpetersen.com', port=443) at 0x7c2c74706250>, 'Connection to www.harperpetersen.com timed out. (connect timeout=60)'))",
+    "ok": false
   },
   "markets": {
-    "at": "2026-12-15T10:58:56Z",
+    "at": "2026-12-15T15:51:01Z",
     "core": true,
     "ok": true,
     "rows": 78
   },
   "news_articles": {
-    "at": "2026-12-15T10:58:59Z",
+    "at": "2026-12-15T15:51:05Z",
     "core": false,
     "ok": true,
-    "rows": 182
+    "rows": 286
   },
   "news_events_history": {
     "at": "2026-11-10T09:51:52Z",
@@ -67,10 +67,10 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-15T10:59:02Z",
+    "at": "2026-12-15T15:51:07Z",
     "core": false,
     "ok": true,
-    "rows": 1091
+    "rows": 1093
   },
   "news_recent_15d": {
     "at": "2026-11-10T09:52:28Z",
@@ -79,21 +79,21 @@
     "rows": 1322
   },
   "portwatch_ports": {
-    "at": "2026-12-15T10:58:55Z",
+    "at": "2026-12-15T15:51:00Z",
     "core": false,
-    "error": "PortWatch ports returned no rows",
-    "ok": false
+    "ok": true,
+    "rows": 18
   },
   "portwatch_straits": {
-    "at": "2026-12-15T10:52:23Z",
+    "at": "2026-12-15T15:43:23Z",
     "core": true,
-    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (30565 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
+    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (25476 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
     "ok": false
   },
   "prediction_markets": {
-    "at": "2026-12-15T10:59:59Z",
-    "core": true,
+    "at": "2026-12-15T15:54:42Z",
+    "core": false,
     "ok": true,
-    "rows": 695
+    "rows": 623
   }
 }
