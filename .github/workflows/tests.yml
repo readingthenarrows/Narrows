@@ -20,5 +20,5 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install pandas requests beautifulsoup4 lxml pytest
+      - run: pip install pandas requests beautifulsoup4 lxml pytest scipy scikit-learn
       - run: python -m pytest -q tests
