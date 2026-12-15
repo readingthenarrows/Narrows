@@ -25,7 +25,8 @@ RECENT = (date.today() - timedelta(days=21)).isoformat()
 
 JOBS = {
     "daily": [
-        ("drewry", True, drewry.fetch),
+        # Drewry publishes on Thursday: a missing value only matters on Thursday and Friday
+        ("drewry", date.today().weekday() in (3, 4), drewry.fetch),
         ("drewry_press", False, lambda: drewry_press.run(max_pages=1)),
         ("ec_futures", True, ec_futures.fetch),
         ("portwatch_straits", True, lambda: portwatch.chokepoints(start=RECENT)),

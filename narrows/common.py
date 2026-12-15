@@ -50,6 +50,9 @@ def get(url: str, *, params: dict | None = None, retries: int = 3, timeout: int 
             if r.status_code == 200:
                 return r
             last = RuntimeError(f"HTTP {r.status_code} for {r.url}")
+            if r.status_code == 429 and attempt < retries:  # rate limited: give the server time
+                time.sleep(30 * attempt)
+                continue
         except requests.RequestException as e:  # network hiccup
             last = e
         time.sleep(2 * attempt)

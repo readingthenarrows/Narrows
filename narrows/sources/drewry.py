@@ -12,6 +12,7 @@ Unit: USD per 40ft container, spot.
 from __future__ import annotations
 
 import re
+from datetime import date, timedelta
 
 import pandas as pd
 
@@ -129,12 +130,28 @@ def from_page() -> pd.DataFrame:
     return pd.DataFrame([{"date": d, "route": r, "usd_per_40ft": v, "source": "drewry_page"} for r, v in vals.items()])
 
 
+def _have_this_week(today: date | None = None) -> bool:
+    """True once the latest Drewry Thursday is stored for the three core routes. Drewry publishes on
+    Thursday, so from then until the next Thursday there is nothing new to read: one request a week
+    instead of one per run, which keeps us clear of the page's rate limit (HTTP 429)."""
+    today = today or date.today()
+    thursday = today - timedelta(days=(today.weekday() - 3) % 7)
+    if not OUT.exists():
+        return False
+    wci = pd.read_csv(OUT, dtype=str)
+    have = set(wci.loc[wci["date"] == thursday.isoformat(), "route"])
+    return set(ROUTES) <= have
+
+
 def fetch() -> pd.DataFrame:
     """Chart history (akshare) and this week's page text; both are merged, the newest value wins.
 
     The chart can lag the page by several weeks, so the page is always read too.
     """
     errors, got = [], []
+    if _have_this_week():
+        log.info("Drewry: this week's values are already stored, the page is not read again")
+        return pd.DataFrame(columns=["date", "route", "usd_per_40ft", "source"])
     for fn in (from_akshare, from_page):
         try:
             df = fn()
