@@ -2,14 +2,13 @@
 
 Same models, inputs and settings as champion_report.py, but for the latest week whose inputs
 are known: training uses only weeks whose outcome was known on that Thursday.
-Model v0.2. Before Thursday 17 Dec 2026 every forecast is a trial; from then on the Thursday
-forecasts are locked in data/model/forecast_log.csv (narrows/model/record.py).
+Before the first official Thursday (config/model.json) every forecast is a trial; from then on the
+Thursday forecasts are locked in data/model/forecast_log.csv (narrows/model/record.py).
 
 Usage: NARROWS_PRIVATE=../narrows-data python scripts/forecast_week.py -> data/model/forecasts_week.csv
 """
 from __future__ import annotations
 
-import datetime as dt
 import sys
 import warnings
 from pathlib import Path
@@ -59,12 +58,11 @@ def forecast(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
             qr = [QuantileRegressor(quantile=a, alpha=0.05, solver="highs").fit((X - mu) / sd, y) for a in E.QUANTILES]
             q = (E.knn_quantiles(X, y, x, k=40) + np.sort([m.predict(x.reshape(1, -1))[0] for m in hq])
                  + np.sort([m.predict(((x - mu) / sd).reshape(1, -1))[0] for m in qr])) / 3
-            rows.append({"model": record.MODEL_VERSION, "made": dt.date.today().isoformat(), "week": t.date().isoformat(), "target": target, "h": h,
+            rows.append({"model": record.MODEL_VERSION, "made": record.utc_now().date().isoformat(), "week": t.date().isoformat(), "target": target, "h": h,
                          "target_week": (t + pd.Timedelta(weeks=h)).date().isoformat(), "band_pct": band,
                          "p_down": round(p[0], 4), "p_stable": round(p[1], 4), "p_up": round(p[2], 4),
                          "p_ref_down": round(ref[0], 4), "p_ref_stable": round(ref[1], 4), "p_ref_up": round(ref[2], 4),
-                         "q10": round(q[0], 2), "q50": round(q[1], 2), "q90": round(q[2], 2), "n_train": len(tr),
-                         "status": record.status()})
+                         "q10": round(q[0], 2), "q50": round(q[1], 2), "q90": round(q[2], 2), "n_train": len(tr)})
     return pd.DataFrame(rows)
 
 
@@ -73,9 +71,8 @@ if __name__ == "__main__":
     df = build()
     df = df[~df["covid"]].copy()
     r = forecast(df, cfg)
-    if record.is_locked(r, "freight"):
-        print("this week is already locked: the published forecasts stay as they are")
-        sys.exit(0)
+    n = record.lock(r, "freight")
+    r = record.publish(r, "freight")  # status and values come from the log once a row is locked
     r.to_csv(DATA / "model" / "forecasts_week.csv", index=False)
     print(r.to_string(index=False))
-    print(f"locked: {record.lock(r, 'freight')} rows")
+    print(f"locked now: {n} rows")

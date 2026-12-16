@@ -8,7 +8,7 @@ Same rules as the WCI backtest, so the scores can be compared:
   fixed on 2019-01 -> 2023-10 (Covid regime excluded) before looking at the test period;
 - test = every week since 2024-01-01, expanding window, the model only learns from
   origins whose outcome was already known (t + h <= now);
-- reference "nothing changes" = historical class frequencies (climatology), as for the WCI.
+- reference = historical class frequencies (climatology), not "always stable", as for the WCI.
 
 Outputs: data/model/traffic_backtest_forecasts.csv, data/model/traffic_backtest_summary.csv
 """

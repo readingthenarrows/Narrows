@@ -13,11 +13,14 @@ alerts, and public, timestamped forecasts of Asia–Europe container freight rat
 
 Narrows watches ship traffic through six maritime chokepoints and forecasts what it means for
 Asia–Europe container freight, one and four weeks ahead. Every forecast is committed here before the
-outcome is known, then scored against reality and against a "nothing changes" baseline.
+outcome is known, then scored against reality and against a baseline of historical frequencies
+(how often each series fell, held or rose in the past).
 
 - Website: [readingthenarrows.github.io](https://readingthenarrows.github.io) (launch planned for 15 December 2026)
 - Weekly locked forecasts start on Thursday 17 December 2026 (model v0.2), in
   [`forecast_log.csv`](data/model/forecast_log.csv), scored in [`forecast_scores.csv`](data/model/forecast_scores.csv).
+  Each row carries the exact UTC time of its lock. A forecast that could not be locked is listed with its reason
+  in `forecast_skipped.csv`, and a week without a published outcome is marked *not scored*, never erased.
   **Star or watch the repository** to follow them.
 
 ### Who it is for
@@ -37,7 +40,7 @@ flowchart LR
     B --> C[Alerts<br/>green / orange / red]
     C --> D[Model]
     D --> E[Forecasts locked<br/>every Thursday]
-    E --> F[Scores vs<br/>'nothing changes']
+    E --> F[Scores vs<br/>historical frequencies]
 ```
 
 1. **Collect.** GitHub Actions gather traffic, freight, futures, market and news data every day.
@@ -47,6 +50,9 @@ flowchart LR
    probabilities of *down / stable / up*:
    Drewry WCI Shanghai → Rotterdam and Shanghai → Genoa; transits at Suez, Bab el-Mandeb and Hormuz;
    the Cape of Good Hope's share of Suez + Cape traffic.
+   The freight model reads six inputs: two past price moves on the route, two futures signals (INE EC), Brent,
+   and one maritime signal, traffic at the Cape of Good Hope. The other chokepoints are monitored and, for
+   three of them, forecast; they are not inputs of the freight model.
 4. **Score.** Ranked probability score (RPS), compared with the historical frequencies of each class.
 
 The six chokepoints: Malacca, Hormuz, Bab el-Mandeb, Suez, the Cape of Good Hope and Gibraltar.
@@ -62,19 +68,33 @@ only if it beats the current one on past data, and both are then scored side by 
 
 ## Backtest so far
 
-Walk-forward test since January 2024: each week the model only uses what was known on the Thursday.
-"Gain" is the RPS improvement over the "nothing changes" baseline.
+Walk-forward test: at each date the models learn only from outcomes already known. "Gain" is how much lower
+the RPS is than that of the baseline, which repeats the historical frequency of each class. This baseline is
+not a forecast of "always stable"; that rule is in the `hit_no_change` column of the freight record.
 
 | Forecast | 1 week | 4 weeks |
 | --- | --- | --- |
+| WCI Shanghai → Rotterdam | +31 % | +22 % |
+| WCI Shanghai → Genoa | +44 % | +27 % |
 | Suez transits | +15 % | +8 % |
 | Bab el-Mandeb transits | +13 % | +5 % |
 | Cape share | +9 % | +1 % |
 | Hormuz transits | +3 % | +2 % |
 
-Sources: [`traffic_backtest_summary.csv`](data/model/traffic_backtest_summary.csv) and, for freight
-rates, [`champion_record_summary.csv`](data/model/champion_record_summary.csv). Hormuz and the Cape
-share are flagged *low reliability*: the 2026 Hormuz crisis has no equivalent in the history.
+Origin dates tested: freight from 15 Aug 2024 to 3 Dec 2026 at one week (121 weeks per route) and from 5 Sep 2024
+to 12 Nov 2026 at four weeks (115 weeks); traffic from January 2024 (151 and 148 weeks).
+
+**Read these scores with care.** The freight stability bands were set on data up to 2026, so partly inside the
+period tested, and these tests also helped choose the method. Routes and horizons overlap: the cases are not
+independent. Brent is read at the Thursday close, a few hours after the lock can open. The clean test is the
+public record of locked forecasts, from 17 December 2026.
+
+A forecast is flagged *low reliability* when its gain is under 5 %: Hormuz at both horizons (the 2026 crisis
+also has no equivalent in the history), and the Cape share and Bab el-Mandeb at four weeks. No separate test
+measures yet what traffic alone adds to the freight forecast.
+
+Sources: [`champion_record_summary.csv`](data/model/champion_record_summary.csv) (version "with EC") and
+[`traffic_backtest_summary.csv`](data/model/traffic_backtest_summary.csv).
 
 ## Data sources
 

@@ -1,7 +1,7 @@
 """Forecast engines for Narrows v0.1.
 
 Direction (down / stable / up) as three probabilities:
-- Climatology: historical frequencies ("nothing changes" reference).
+- Climatology: historical frequencies of each class (the baseline; column rps_no_change).
 - Engine A, rules: each rule is a condition; its historical outcome frequencies are
   shrunk toward the base rates with weight k, then active rules are averaged,
   weighted by their number of past cases.

@@ -10,6 +10,12 @@
     "shanghai_los_angeles": {"1": 2.5, "4": 7.5},
     "ec_front": {"1": 2.5, "4": 7.5}
   },
-  "lock": "Thursday 18:00 UTC",
+  "official_from": "2026-12-17",
+  "lock_window": {
+    "opens_thursday_utc": "15:30",
+    "closes": "Friday 23:59 UTC",
+    "announced": "Thursday 18:00 UTC",
+    "_note": "Read by narrows/model/record.py. GitHub starts the Thursday run late at times, so the exact time is never guaranteed: the real one is written in locked_at for every forecast. 'announced' is a target, nothing enforces it."
+  },
   "baselines": ["no_change", "trend_continues"]
 }

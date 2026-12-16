@@ -24,11 +24,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # the tip of main when the job starts, not when it was queued: a waiting run must see the latest log
       - name: Check out the private Drewry data (readingthenarrows/narrows-data)
         uses: actions/checkout@v4
         with:
           repository: readingthenarrows/narrows-data
           token: ${{ secrets.DATA_REPO_TOKEN }}
+          ref: main
           path: private
       - uses: actions/setup-python@v5
         with:
@@ -39,28 +42,49 @@ jobs:
         id: collect
         run: python scripts/collect.py daily
         continue-on-error: true
-      - name: Weekly forecasts (Thursday run, Friday catch-up if GitHub skipped it, or by hand)
-        if: github.event.schedule == '30 15 * * 4' || github.event_name == 'workflow_dispatch' || github.event.schedule == '15 6 * * *'
-        run: |
-          if [ "${{ github.event.schedule }}" = "15 6 * * *" ] && [ "$(date -u +%u)" != "5" ]; then echo "not Friday"; exit 0; fi
-          python scripts/forecast_week.py
-          python scripts/traffic_week.py
+      # Lock window (narrows/model/record.py): Thursday from 15:30 UTC, then Friday. It depends on the real
+      # time, not on which schedule started the run, because GitHub can start a run many hours late.
+      - name: Is the lock window open?
+        id: window
+        run: python -m narrows.model.record window >> "$GITHUB_OUTPUT"
+        continue-on-error: true
+      - name: Freight forecasts
+        id: freight
+        if: steps.window.outputs.open != 'false' || github.event_name == 'workflow_dispatch'
+        run: python scripts/forecast_week.py
+        continue-on-error: true
+      - name: Traffic forecasts
+        id: traffic
+        if: steps.window.outputs.open != 'false' || github.event_name == 'workflow_dispatch'
+        run: python scripts/traffic_week.py
+        continue-on-error: true
+      - name: Every expected forecast is locked, or listed with a reason
+        id: trace
+        run: python -m narrows.model.record check
         continue-on-error: true
       - name: Score the locked forecasts
+        id: score
         run: python scripts/score_week.py
         continue-on-error: true
       - name: Export Power BI workbook (private, contains Drewry)
         run: python scripts/export_powerbi.py
         continue-on-error: true
       - name: Commit public data
+        id: push_public
+        continue-on-error: true
         run: |
           git config user.name "narrows-bot"
           git config user.email "narrows-bot@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%Y-%m-%d)"
           git pull --rebase -X theirs
+          if git diff origin/main HEAD -- data/model/forecast_log.csv | grep -q '^-[^-]'; then
+            echo "::error::this commit would change or remove a locked forecast: not pushed"; exit 1
+          fi
           git push
       - name: Commit private Drewry data
+        id: push_private
+        continue-on-error: true
         working-directory: private
         run: |
           git config user.name "narrows-bot"
@@ -69,6 +93,10 @@ jobs:
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%Y-%m-%d)"
           git pull --rebase -X theirs
           git push
-      - name: Fail if a core source failed
-        if: steps.collect.outcome == 'failure'
-        run: exit 1
+      # A missing Drewry release (holidays) or late traffic is not a failure: it is listed in
+      # forecast_skipped.csv. What turns the run red is a step that crashed. Valid results are already pushed.
+      - name: Fail if a step failed
+        if: always() && contains(steps.*.outcome, 'failure')
+        run: |
+          echo "::error::collect=${{ steps.collect.outcome }} window=${{ steps.window.outcome }} freight=${{ steps.freight.outcome }} traffic=${{ steps.traffic.outcome }} trace=${{ steps.trace.outcome }} score=${{ steps.score.outcome }} public=${{ steps.push_public.outcome }} private=${{ steps.push_private.outcome }}"
+          exit 1

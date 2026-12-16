@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths: ["narrows/**", "scripts/**", "tests/**", "requirements.txt"]
+    paths: ["narrows/**", "scripts/**", "tests/**", "config/**", ".github/workflows/**", "requirements.txt"]
   pull_request:
   workflow_dispatch:
 

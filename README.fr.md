@@ -2,35 +2,41 @@
 
 [English](README.md) · **Français**
 
-Narrows suit le trafic des navires dans six détroits maritimes et prévoit ce qu'il annonce pour le
+Narrows suit le trafic des navires dans six passages maritimes et prévoit ce qu'il annonce pour le
 fret conteneur Asie–Europe, à une et à quatre semaines. Chaque prévision est enregistrée ici avant de
-connaître le résultat, puis notée face à la réalité et face à une référence « rien ne change ».
+connaître le résultat, puis notée face à la réalité et face aux fréquences historiques (la part des baisses,
+stabilités et hausses observées dans le passé).
 
 - Site : [readingthenarrows.github.io](https://readingthenarrows.github.io) (mise en ligne prévue le 15 décembre 2026)
 - Les prévisions hebdomadaires verrouillées commencent le jeudi 17 décembre 2026 (modèle v0.2), dans
   [`forecast_log.csv`](data/model/forecast_log.csv), notées dans [`forecast_scores.csv`](data/model/forecast_scores.csv).
+  Chaque ligne porte l'heure UTC exacte de son verrouillage. Une prévision qui n'a pas pu être verrouillée est listée
+  avec sa raison dans `forecast_skipped.csv`, et une semaine sans résultat publié est « non notée », jamais effacée.
 
 ## Fonctionnement
 
 ```mermaid
 flowchart LR
-    A[Collecte quotidienne] --> B[Trafic normal<br/>par détroit]
+    A[Collecte quotidienne] --> B[Trafic normal<br/>par passage]
     B --> C[Alertes<br/>vert / orange / rouge]
     C --> D[Modèle]
     D --> E[Prévisions verrouillées<br/>chaque jeudi]
-    E --> F[Scores face à<br/>« rien ne change »]
+    E --> F[Scores face aux<br/>fréquences historiques]
 ```
 
 1. **Collecte.** Des automatisations GitHub récupèrent chaque jour le trafic, le fret, les contrats à
    terme, les marchés et l'actualité.
-2. **Normale et alertes.** Pour chaque détroit, la normale est la moyenne de la même semaine en 2019 et
+2. **Normale et alertes.** Pour chaque passage, la normale est la moyenne de la même semaine en 2019 et
    de janvier à octobre 2023. Orange au-delà de 2 écarts habituels, rouge au-delà de 3.
 3. **Prévision.** 6 variables × 2 horizons (1 et 4 semaines) = 12 prévisions par semaine, chacune sous
    forme de probabilités *baisse / stable / hausse* : Drewry WCI Shanghai → Rotterdam et Shanghai → Gênes ;
    passages à Suez, Bab el-Mandeb et Ormuz ; part du cap de Bonne-Espérance dans le trafic Suez + Cap.
+   Le modèle de fret lit six variables : deux variations passées du prix sur la route, deux signaux des contrats à
+   terme (INE EC), le Brent, et un seul signal maritime, le trafic au cap de Bonne-Espérance. Les autres passages
+   sont surveillés et, pour trois d'entre eux, prévus ; ils n'entrent pas dans le modèle de fret.
 4. **Score.** Ranked probability score (RPS), comparé aux fréquences historiques de chaque classe.
 
-Les six détroits : Malacca, Ormuz, Bab el-Mandeb, Suez, le cap de Bonne-Espérance et Gibraltar.
+Les six passages maritimes : Malacca, Ormuz, Bab el-Mandeb, Suez, le cap de Bonne-Espérance et Gibraltar.
 
 ## Versions du modèle
 
@@ -43,19 +49,33 @@ n'est adoptée que si elle bat la version en place sur l'historique ; les deux s
 
 ## Test sur l'historique
 
-Test semaine par semaine depuis janvier 2024 : le modèle n'utilise que ce qui était connu le jeudi.
-Le « gain » mesure l'amélioration du RPS par rapport à « rien ne change ».
+Test semaine par semaine : à chaque date, les modèles n'apprennent que des résultats déjà connus. Le « gain » dit
+de combien le RPS est plus bas que celui de la référence, qui répète la fréquence historique de chaque classe.
+Cette référence ne prévoit pas « toujours stable » ; cette règle est dans la colonne `hit_no_change` de l'historique du fret.
 
 | Prévision | 1 semaine | 4 semaines |
 | --- | --- | --- |
+| WCI Shanghai → Rotterdam | +31 % | +22 % |
+| WCI Shanghai → Gênes | +44 % | +27 % |
 | Passages à Suez | +15 % | +8 % |
 | Passages à Bab el-Mandeb | +13 % | +5 % |
 | Part du Cap | +9 % | +1 % |
 | Passages à Ormuz | +3 % | +2 % |
 
-Sources : [`traffic_backtest_summary.csv`](data/model/traffic_backtest_summary.csv) et, pour le fret,
-[`champion_record_summary.csv`](data/model/champion_record_summary.csv). Ormuz et la part du Cap sont
-marqués « fiabilité faible » : la crise d'Ormuz de 2026 n'a pas d'équivalent dans l'historique.
+Dates d'origine testées : fret du 15 août 2024 au 3 déc. 2026 à une semaine (121 semaines par route) et du
+5 sept. 2024 au 12 nov. 2026 à quatre semaines (115 semaines) ; trafic depuis janvier 2024 (151 et 148 semaines).
+
+**À lire avec prudence.** Les seuils de stabilité du fret ont été fixés sur des données allant jusqu'en 2026, donc en
+partie dans la période testée, et ces tests ont aussi servi à choisir la méthode. Routes et horizons se
+chevauchent : les cas ne sont pas indépendants. Le Brent est lu à la clôture du jeudi, quelques heures après
+l'ouverture possible du verrouillage. Le vrai test est le bilan public des prévisions verrouillées, à partir du 17 décembre 2026.
+
+Une prévision est marquée « fiabilité faible » quand son gain est inférieur à 5 % : Ormuz aux deux horizons (la crise
+de 2026 n'a pas non plus d'équivalent dans l'historique), la part du Cap et Bab el-Mandeb à quatre semaines.
+Aucun test séparé ne mesure encore ce que le trafic seul apporte à la prévision du fret.
+
+Sources : [`champion_record_summary.csv`](data/model/champion_record_summary.csv) (version « with EC ») et
+[`traffic_backtest_summary.csv`](data/model/traffic_backtest_summary.csv).
 
 ## Sources
 

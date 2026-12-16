@@ -2,14 +2,13 @@
 
 Same model and rules as traffic_backtest.py (action 1.15), applied to the latest complete
 ISO week: the ordinal logit learns only from weeks whose outcome was known at that date.
-Model v0.2. Before Thursday 17 Dec 2026 every forecast is a trial; from then on the Thursday
-forecasts are locked in data/model/forecast_log.csv (narrows/model/record.py).
+Before the first official Thursday (config/model.json) every forecast is a trial; from then on the
+Thursday forecasts are locked in data/model/forecast_log.csv (narrows/model/record.py).
 
 Usage: python scripts/traffic_week.py -> data/model/traffic_week.csv
 """
 from __future__ import annotations
 
-import datetime as dt
 import sys
 from pathlib import Path
 
@@ -48,22 +47,20 @@ def forecast() -> pd.DataFrame:
             p = E.OrdinalLogit(l2=1.0).fit(tr[X.columns].to_numpy(float), tr["c"].to_numpy().astype(int)).predict(x)
             ref = E.climatology(tr["c"].to_numpy().astype(int))
             s = skill.loc[(col, h)]
-            rows.append({"model": record.MODEL_VERSION, "made": dt.date.today().isoformat(), "week": t.date().isoformat(), "target": col, "h": h,
+            rows.append({"model": record.MODEL_VERSION, "made": record.utc_now().date().isoformat(), "week": t.date().isoformat(), "target": col, "h": h,
                          "target_week": (t + pd.Timedelta(weeks=h)).date().isoformat(),
                          "unit": "pt" if share else "pct", "band": band,
                          "level": round(float(w.at[t, col]), 1), "normal": round(float(normal.at[t]), 1),
                          "p_down": round(p[0], 4), "p_stable": round(p[1], 4), "p_up": round(p[2], 4),
                          "p_ref_down": round(ref[0], 4), "p_ref_stable": round(ref[1], 4), "p_ref_up": round(ref[2], 4),
-                         "skill_pct": round(float(s["skill_pct"]), 1), "n_train": len(tr),
-                         "status": record.status()})
+                         "skill_pct": round(float(s["skill_pct"]), 1), "n_train": len(tr)})
     return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":
     r = forecast()
-    if record.is_locked(r, "traffic"):
-        print("this week is already locked: the published forecasts stay as they are")
-        sys.exit(0)
+    n = record.lock(r, "traffic")
+    r = record.publish(r, "traffic")  # status and values come from the log once a row is locked
     r.to_csv(T.OUT / "traffic_week.csv", index=False)
     print(r.to_string(index=False))
-    print(f"locked: {record.lock(r, 'traffic')} rows")
+    print(f"locked now: {n} rows")
