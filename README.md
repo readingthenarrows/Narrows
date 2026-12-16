@@ -109,9 +109,10 @@ Sources: [`champion_record_summary.csv`](data/model/champion_record_summary.csv)
 | Context | Maersk B, Hapag-Lloyd share prices | Yahoo Finance | Daily | Yes |
 | Context | HARPEX charter index, bunker prices | harperpetersen.com, shipandbunker.com | Weekly / daily | Yes |
 
-**Drewry data stays private.** Drewry's World Container Index is published for personal use. Narrows
-collects it into a private repository and never republishes the series here. The forecast records in
-this repository keep our probabilities, the outcome class and the scores, without the underlying rates.
+**Drewry data is not in this repository.** Drewry's World Container Index belongs to Drewry. Narrows collects it
+into a private repository. The [website](https://readingthenarrows.github.io) displays the prices with credit to
+Drewry, and leaves them out of its downloads. The forecast records in this repository keep our probabilities,
+the outcome class and the scores, without the underlying rates.
 
 Yahoo Finance and Sina are unofficial endpoints: the daily run fails loudly if a core source stops answering.
 

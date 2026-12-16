@@ -82,9 +82,10 @@ Sources : [`champion_record_summary.csv`](data/model/champion_record_summary.csv
 Le tableau complet est dans la [version anglaise](README.md#data-sources). Toutes les données sont
 publiques et gratuites.
 
-**Les données Drewry restent privées.** Le World Container Index de Drewry est publié pour un usage
-personnel. Narrows le collecte dans un dépôt privé et ne republie jamais la série ici. Les journaux de
-prévisions de ce dépôt gardent nos probabilités, la classe observée et les scores, sans les taux de fret.
+**Les données Drewry ne sont pas dans ce dépôt.** Le World Container Index appartient à Drewry. Narrows le
+collecte dans un dépôt privé. Le [site](https://readingthenarrows.github.io/fr/) affiche les prix en citant Drewry,
+sans les inclure dans ses téléchargements. Les journaux de prévisions de ce dépôt gardent nos probabilités,
+la classe observée et les scores, sans les taux de fret.
 
 ## Licence
 
