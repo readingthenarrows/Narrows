@@ -7,9 +7,9 @@ fret conteneur Asie–Europe, à une et à quatre semaines. Chaque prévision es
 connaître le résultat, puis notée face à la réalité et face aux fréquences historiques (la part des baisses,
 stabilités et hausses observées dans le passé).
 
-- Site : [readingthenarrows.github.io](https://readingthenarrows.github.io) (mise en ligne prévue le 15 décembre 2026)
-- Les prévisions hebdomadaires verrouillées commencent le jeudi 17 décembre 2026 (modèle v0.2), dans
-  [`forecast_log.csv`](data/model/forecast_log.csv), notées dans [`forecast_scores.csv`](data/model/forecast_scores.csv).
+- Site : [readingthenarrows.github.io](https://readingthenarrows.github.io)
+- Les prévisions hebdomadaires verrouillées commencent le jeudi 17 décembre 2026 (modèle v0.2).
+  Le [dossier du modèle](data/model/) contiendra les prévisions dans `forecast_log.csv` et les scores dans `forecast_scores.csv`.
   Chaque ligne porte l'heure UTC exacte de son verrouillage. Une prévision qui n'a pas pu être verrouillée est listée
   avec sa raison dans `forecast_skipped.csv`, et une semaine sans résultat publié est « non notée », jamais effacée.
 
