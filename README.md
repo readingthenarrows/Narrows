@@ -16,9 +16,9 @@ Asia–Europe container freight, one and four weeks ahead. Every forecast is com
 outcome is known, then scored against reality and against a baseline of historical frequencies
 (how often each series fell, held or rose in the past).
 
-- Website: [readingthenarrows.github.io](https://readingthenarrows.github.io) (launch planned for 15 December 2026)
-- Weekly locked forecasts start on Thursday 17 December 2026 (model v0.2), in
-  [`forecast_log.csv`](data/model/forecast_log.csv), scored in [`forecast_scores.csv`](data/model/forecast_scores.csv).
+- Website: [readingthenarrows.github.io](https://readingthenarrows.github.io)
+- Weekly locked forecasts start on Thursday 17 December 2026 (model v0.2).
+  The [model data folder](data/model/) will contain forecasts in `forecast_log.csv` and scores in `forecast_scores.csv`.
   Each row carries the exact UTC time of its lock. A forecast that could not be locked is listed with its reason
   in `forecast_skipped.csv`, and a week without a published outcome is marked *not scored*, never erased.
   **Star or watch the repository** to follow them.
