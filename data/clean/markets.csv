@@ -10096,8 +10096,13 @@ date,series,value
 2026-12-16,hapag_lloyd_eur,126.4
 2026-12-16,heating_oil_usd_gal,3.2417
 2026-12-16,maersk_b_dkk,20140.0
-2026-12-17,brent_usd_bbl,87.4
-2026-12-17,eurusd,1.0727
+2026-12-17,brent_usd_bbl,89.66
+2026-12-17,eurusd,1.0672
 2026-12-17,hapag_lloyd_eur,128.8
-2026-12-17,heating_oil_usd_gal,3.3417
+2026-12-17,heating_oil_usd_gal,3.3443
 2026-12-17,maersk_b_dkk,21000.0
+2026-12-18,brent_usd_bbl,87.28
+2026-12-18,eurusd,1.0714
+2026-12-18,hapag_lloyd_eur,127.7
+2026-12-18,heating_oil_usd_gal,3.3192
+2026-12-18,maersk_b_dkk,21420.0
