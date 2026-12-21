@@ -1,64 +1,64 @@
 {
-  "_last_run": "2026-12-21T07:56:47Z",
+  "_last_run": "2026-12-21T15:37:25Z",
   "alerts": {
-    "at": "2026-12-20T12:21:59Z",
+    "at": "2026-12-21T15:35:19Z",
     "core": false,
     "ok": true,
     "rows": 2484
   },
   "bunker": {
-    "at": "2026-12-20T12:20:22Z",
+    "at": "2026-12-21T15:35:18Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-20T12:21:59Z",
+    "at": "2026-12-21T15:35:19Z",
     "core": false,
-    "error": "HTTP 429 for https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker",
-    "ok": false
+    "ok": true,
+    "rows": 1
   },
   "drewry": {
-    "at": "2026-12-20T12:19:01Z",
+    "at": "2026-12-21T15:24:22Z",
     "core": false,
     "ok": true,
     "rows": 0
   },
   "drewry_press": {
-    "at": "2026-12-20T12:19:31Z",
+    "at": "2026-12-21T15:24:53Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-20T12:21:59Z",
+    "at": "2026-12-21T15:35:19Z",
     "core": false,
     "ok": true,
     "rows": 3490
   },
   "ec_futures": {
-    "at": "2026-12-20T12:20:13Z",
+    "at": "2026-12-21T15:25:22Z",
     "core": true,
     "ok": true,
-    "rows": 807
+    "rows": 808
   },
   "harpex": {
-    "at": "2026-12-20T12:20:22Z",
+    "at": "2026-12-21T15:35:18Z",
     "core": false,
     "ok": true,
     "rows": 4
   },
   "markets": {
-    "at": "2026-12-20T12:20:15Z",
+    "at": "2026-12-21T15:35:10Z",
     "core": true,
     "ok": true,
-    "rows": 76
+    "rows": 80
   },
   "news_articles": {
-    "at": "2026-12-20T12:20:18Z",
+    "at": "2026-12-21T15:35:14Z",
     "core": false,
     "ok": true,
-    "rows": 12
+    "rows": 75
   },
   "news_events_history": {
     "at": "2026-11-10T09:51:52Z",
@@ -67,10 +67,10 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-20T12:20:20Z",
+    "at": "2026-12-21T15:35:16Z",
     "core": false,
     "ok": true,
-    "rows": 1084
+    "rows": 1083
   },
   "news_recent_15d": {
     "at": "2026-11-10T09:52:28Z",
@@ -79,21 +79,21 @@
     "rows": 1322
   },
   "portwatch_ports": {
-    "at": "2026-12-20T12:20:14Z",
+    "at": "2026-12-21T15:35:09Z",
     "core": false,
-    "ok": true,
-    "rows": 0
+    "error": "PortWatch ports returned no rows",
+    "ok": false
   },
   "portwatch_straits": {
-    "at": "2026-12-20T12:20:14Z",
+    "at": "2026-12-21T15:28:38Z",
     "core": true,
-    "ok": true,
-    "rows": 120
+    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (8568 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
+    "ok": false
   },
   "prediction_markets": {
-    "at": "2026-12-21T07:56:47Z",
-    "core": true,
+    "at": "2026-12-21T15:37:25Z",
+    "core": false,
     "ok": true,
-    "rows": 710
+    "rows": 698
   }
 }
