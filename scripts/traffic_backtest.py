@@ -46,7 +46,7 @@ def weekly() -> pd.DataFrame:
 
 
 def normal(w: pd.DataFrame, col: str) -> pd.Series:
-    iso = w.index.isocalendar().week.astype(int)
+    iso = w.index.isocalendar().week.astype(int).clip(upper=52)  # no week 53 in 2019 or 2023: use week 52
     ref = w[(w.index.year.isin([2019, 2023])) & (w.index <= BAND_END)]
     by_week = ref.groupby(ref.index.isocalendar().week.astype(int))[col].mean()
     return pd.Series(iso.map(by_week).to_numpy(), index=w.index)

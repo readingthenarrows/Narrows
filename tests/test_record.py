@@ -189,3 +189,22 @@ def test_interpolated_drewry_week_is_not_an_outcome():
     assert round(o.loc[("shanghai_rotterdam", 4, "2026-12-17"), "change"], 6) == -10
     assert o.loc[("suez", 1, "2026-12-13"), "missing"]            # never the move to 27 Dec
     assert not o.loc[("suez", 1, "2026-12-27"), "missing"]        # still pending
+
+
+def test_missing_portwatch_week_is_traced_then_recovered(log, tmp_path):
+    record.lock(traffic(), "traffic", THU, log)
+    thu, fri = THU + dt.timedelta(days=7), FRI + dt.timedelta(days=7)
+    assert record.lock(traffic(made="2026-12-24"), "traffic", thu, log) == 0  # still last week's data
+    skip = read(tmp_path / "forecast_skipped.csv")
+    assert len(skip) == 8 and set(skip["week"]) == {"2026-12-20"} and set(skip["reason"]) == {"traffic_data_missing"}
+    assert len(record.check(thu, log)) == 4  # freight only: every traffic forecast has its reason
+    record.lock(traffic(made="2026-12-25"), "traffic", fri, log)
+    assert len(read(tmp_path / "forecast_skipped.csv")) == 8  # no duplicate
+    assert record.lock(traffic(week="2026-12-20", made="2026-12-25"), "traffic", fri, log) == 8
+    assert read(tmp_path / "forecast_skipped.csv").empty and len(read(log)) == 16
+
+
+def test_friday_rerun_after_a_normal_thursday_adds_no_skipped_row(log, tmp_path):
+    record.lock(traffic(), "traffic", THU, log)
+    record.lock(traffic(made="2026-12-18"), "traffic", FRI, log)
+    assert not (tmp_path / "forecast_skipped.csv").exists()
