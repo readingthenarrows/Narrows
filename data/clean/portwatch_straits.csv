@@ -23231,3 +23231,59 @@ date,portid,strait,n_total,n_container,n_tanker,n_dry_bulk,capacity,capacity_con
 2026-12-13,chokepoint6,Strait of Hormuz,1,0,0,1,76934,0
 2026-12-13,chokepoint1,Suez Canal,37,15,11,6,1995198,1081023
 2026-12-13,chokepoint11,Taiwan Strait,242,80,50,76,5666088,1756975
+2026-12-14,chokepoint4,Bab el-Mandeb Strait,22,5,1,8,938500,256246
+2026-12-14,chokepoint3,Bosporus Strait,53,6,20,16,810581,24747
+2026-12-14,chokepoint7,Cape of Good Hope,90,14,19,49,5748706,757226
+2026-12-14,chokepoint8,Gibraltar Strait,121,22,40,28,2552100,626086
+2026-12-14,chokepoint5,Malacca Strait,197,66,60,50,8516573,2084486
+2026-12-14,chokepoint6,Strait of Hormuz,5,0,1,4,399289,0
+2026-12-14,chokepoint1,Suez Canal,48,15,15,16,2012187,733130
+2026-12-14,chokepoint11,Taiwan Strait,199,74,52,55,4917851,1510397
+2026-12-15,chokepoint4,Bab el-Mandeb Strait,31,5,8,11,817226,204068
+2026-12-15,chokepoint3,Bosporus Strait,42,5,12,10,318576,37396
+2026-12-15,chokepoint7,Cape of Good Hope,77,5,13,47,4072293,314426
+2026-12-15,chokepoint8,Gibraltar Strait,120,32,34,31,3498873,1083987
+2026-12-15,chokepoint5,Malacca Strait,211,62,70,55,7882869,1902713
+2026-12-15,chokepoint6,Strait of Hormuz,1,1,0,0,9907,9907
+2026-12-15,chokepoint1,Suez Canal,38,10,17,4,1074231,487037
+2026-12-15,chokepoint11,Taiwan Strait,204,76,38,65,6178730,1723383
+2026-12-16,chokepoint4,Bab el-Mandeb Strait,35,9,11,8,1468222,396129
+2026-12-16,chokepoint3,Bosporus Strait,53,7,12,10,846555,74053
+2026-12-16,chokepoint7,Cape of Good Hope,76,15,20,34,4113249,743013
+2026-12-16,chokepoint8,Gibraltar Strait,109,24,36,27,3480128,712313
+2026-12-16,chokepoint5,Malacca Strait,226,64,85,52,8863823,1946045
+2026-12-16,chokepoint6,Strait of Hormuz,2,0,0,1,51303,0
+2026-12-16,chokepoint1,Suez Canal,35,19,7,7,1767479,947142
+2026-12-16,chokepoint11,Taiwan Strait,200,87,42,54,4986855,1976312
+2026-12-17,chokepoint4,Bab el-Mandeb Strait,26,5,5,9,907744,189047
+2026-12-17,chokepoint3,Bosporus Strait,50,2,19,9,1251393,15184
+2026-12-17,chokepoint7,Cape of Good Hope,77,15,11,42,4500117,621308
+2026-12-17,chokepoint8,Gibraltar Strait,114,28,37,26,3105178,1152569
+2026-12-17,chokepoint5,Malacca Strait,233,60,88,65,7762556,1922368
+2026-12-17,chokepoint6,Strait of Hormuz,7,2,1,2,47966,6124
+2026-12-17,chokepoint1,Suez Canal,38,15,14,3,2211565,1091986
+2026-12-17,chokepoint11,Taiwan Strait,189,73,43,48,4848908,1620158
+2026-12-18,chokepoint4,Bab el-Mandeb Strait,24,1,8,10,1108873,13269
+2026-12-18,chokepoint3,Bosporus Strait,54,8,19,7,521507,55407
+2026-12-18,chokepoint7,Cape of Good Hope,68,13,12,39,4271124,463203
+2026-12-18,chokepoint8,Gibraltar Strait,124,29,38,37,3704293,885712
+2026-12-18,chokepoint5,Malacca Strait,184,45,60,59,6495681,1626327
+2026-12-18,chokepoint6,Strait of Hormuz,2,1,0,0,16736,12829
+2026-12-18,chokepoint1,Suez Canal,35,9,13,9,1706141,525918
+2026-12-18,chokepoint11,Taiwan Strait,206,75,41,58,4282885,1876244
+2026-12-19,chokepoint4,Bab el-Mandeb Strait,28,5,4,11,1023044,177785
+2026-12-19,chokepoint3,Bosporus Strait,57,6,17,10,770237,58013
+2026-12-19,chokepoint7,Cape of Good Hope,57,8,14,28,2392793,386444
+2026-12-19,chokepoint8,Gibraltar Strait,86,19,30,20,2583750,506163
+2026-12-19,chokepoint5,Malacca Strait,224,67,71,64,7406659,1792792
+2026-12-19,chokepoint6,Strait of Hormuz,6,0,2,2,33963,0
+2026-12-19,chokepoint1,Suez Canal,55,18,17,13,2672449,991780
+2026-12-19,chokepoint11,Taiwan Strait,230,83,45,73,6035125,1735741
+2026-12-20,chokepoint4,Bab el-Mandeb Strait,34,5,10,9,846446,67914
+2026-12-20,chokepoint3,Bosporus Strait,54,4,11,13,813672,27369
+2026-12-20,chokepoint7,Cape of Good Hope,61,14,8,32,4636414,876056
+2026-12-20,chokepoint8,Gibraltar Strait,95,31,26,21,2917527,1291108
+2026-12-20,chokepoint5,Malacca Strait,217,68,69,58,7891114,2190348
+2026-12-20,chokepoint6,Strait of Hormuz,3,0,0,3,352690,0
+2026-12-20,chokepoint1,Suez Canal,52,18,17,9,1671833,772583
+2026-12-20,chokepoint11,Taiwan Strait,210,86,41,62,6776985,2015421
