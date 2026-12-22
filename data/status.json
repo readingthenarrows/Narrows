@@ -1,7 +1,7 @@
 {
-  "_last_run": "2026-12-22T14:04:34Z",
+  "_last_run": "2026-12-22T14:50:29Z",
   "alerts": {
-    "at": "2026-12-22T14:03:29Z",
+    "at": "2026-12-22T14:50:29Z",
     "core": false,
     "ok": true,
     "rows": 2484
@@ -85,15 +85,15 @@
     "ok": false
   },
   "portwatch_straits": {
-    "at": "2026-12-22T14:03:16Z",
+    "at": "2026-12-22T14:50:29Z",
     "core": true,
-    "error": "{'code': 499, 'message': 'Token Required', 'messageCode': 'GWM_0003', 'details': ['Token Required']}",
+    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (7825 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
     "ok": false
   },
   "prediction_markets": {
-    "at": "2026-12-22T14:04:34Z",
-    "core": false,
+    "at": "2026-12-22T14:48:18Z",
+    "core": true,
     "ok": true,
-    "rows": 692
+    "rows": 704
   }
 }
