@@ -4,11 +4,15 @@ Public ArcGIS FeatureServer, max 1000 records per request, so we page with resul
 """
 from __future__ import annotations
 
+import json
+import os
+import sys
 import time
+from datetime import date, timedelta
 
 import pandas as pd
 
-from ..common import CLEAN, HISTORY_START, get, log, merge_csv, session
+from ..common import CLEAN, HISTORY_START, STATUS_FILE, get, log, merge_csv, session
 
 BASE = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
 CHOKEPOINTS_URL = f"{BASE}/Daily_Chokepoints_Data/FeatureServer/0/query"
@@ -28,7 +32,8 @@ PORTS = [
 
 # ArcGIS quota is shared with other users and can stay saturated for hours. Each source gets a
 # time budget so waiting on 429s can never eat the whole job (30 min) and block the other sources.
-BUDGET_S = 8 * 60
+# The retries of the odds workflow set a shorter one.
+BUDGET_S = int(os.environ.get("PORTWATCH_BUDGET_S", 8 * 60))
 _deadline = 0.0
 
 
@@ -69,6 +74,22 @@ def _fetch(url: str, where: str, fields: str, order: bool = True) -> pd.DataFram
     else:
         df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
     return df
+
+
+def retry_due(today: date | None = None) -> bool:
+    """Should the odds workflow try PortWatch again between two daily runs?
+
+    Yes when the last read failed, and on Thursday and Friday (lock window) while last week is still missing.
+    Otherwise no request is sent: the quota is shared with every PortWatch user.
+    """
+    today = today or date.today()
+    status = json.loads(STATUS_FILE.read_text()) if STATUS_FILE.exists() else {}
+    if not status.get("portwatch_straits", {}).get("ok", False):
+        return True
+    if today.weekday() not in (3, 4):
+        return False
+    last = pd.read_csv(CLEAN / "portwatch_straits.csv", usecols=["date"])["date"].max()
+    return last < (today - timedelta(days=today.weekday() + 1)).isoformat()
 
 
 def _names_clause(field: str, names: list[str]) -> str:
@@ -132,3 +153,9 @@ def ports(start: str = HISTORY_START) -> pd.DataFrame:
     merge_csv(df, CLEAN / "portwatch_ports.csv", ["date", "port"])
     log.info("PortWatch ports: %d rows, %d ports, last %s", len(df), df["port"].nunique(), df["date"].max())
     return df
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["due"]:
+        sys.exit("usage: python -m narrows.sources.portwatch due")
+    print(f"due={'true' if retry_due() else 'false'}")

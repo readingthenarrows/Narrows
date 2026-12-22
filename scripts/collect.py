@@ -3,6 +3,7 @@
   python scripts/collect.py daily      # every day: new values from every source
   python scripts/collect.py backfill   # once: full history since 2019 (EC since Aug 2023)
   python scripts/collect.py odds       # every hour: prediction-market odds (Polymarket, Kalshi)
+  python scripts/collect.py portwatch  # another try at the straits when the daily read failed (odds workflow)
   python scripts/collect.py press      # rebuild Drewry weeks missing from the chart, from checked press reprints
 
 Writes data/clean/*.csv and data/status.json. Exits with code 1 if a core source failed,
@@ -43,6 +44,10 @@ JOBS = {
     ],
     "odds": [
         ("prediction_markets", True, prediction_markets.snapshot),
+    ],
+    "portwatch": [
+        ("portwatch_straits", True, lambda: portwatch.chokepoints(start=RECENT)),
+        ("alerts", False, alerts.build),
     ],
     "prices": [
         ("drewry", True, drewry.fetch),

@@ -130,6 +130,8 @@ def lock(rows: pd.DataFrame, kind: str, now: dt.datetime | None = None, path: Pa
     r["reason"] = [_refusal(x, kind, now) for _, x in r.iterrows()]
     old = _read(path, COLS)
     have = set(_keys(old))
+    if kind == "traffic":
+        _note_stale_traffic(r, old, now, skipped)
     new = r[(r["reason"] == "") & np.array([k not in have for k in _keys(r)])][COLS].astype(str)
     if new.duplicated(KEY).any():
         raise ValueError("the same forecast was computed twice: nothing is locked")
@@ -138,6 +140,23 @@ def lock(rows: pd.DataFrame, kind: str, now: dt.datetime | None = None, path: Pa
         pd.concat([old.reindex(columns=COLS, fill_value=""), new], ignore_index=True).to_csv(path, index=False)
     _note_skipped(r[r["reason"] != ""], kind, now, skipped, have | set(_keys(new)))
     return len(new)
+
+
+def _note_stale_traffic(r: pd.DataFrame, old: pd.DataFrame, now: dt.datetime, path: Path) -> None:
+    """PortWatch gave no new week since the last Thursday: the only computable forecasts are already in the log.
+
+    The missing ones are those of the week that ended last Sunday. They leave the list if that week arrives
+    before the window closes.
+    """
+    sunday = _thursday(now) - dt.timedelta(days=4)
+    earlier = set(_keys(old[old["locked_at"].str[:10] < _thursday(now).isoformat()]))
+    late = r[(r["week"].astype(str) < sunday.isoformat()) & np.array([k in earlier for k in _keys(r)])].copy()
+    if late.empty:
+        return
+    late["week"] = sunday.isoformat()
+    late["target_week"] = [(sunday + dt.timedelta(weeks=int(h))).isoformat() for h in late["h"]]
+    late["reason"] = "traffic_data_missing"
+    _note_skipped(late, "traffic", now, path, set(_keys(old)))
 
 
 def _note_skipped(bad: pd.DataFrame, kind: str, now: dt.datetime, path: Path, locked: set) -> None:

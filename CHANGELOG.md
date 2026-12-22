@@ -2,6 +2,16 @@
 
 Versions of the Narrows model and repository. Forecast records keep the model version that produced them.
 
+## 2026-12-22
+
+- PortWatch: while the daily read fails, or last week is missing on Thursday and Friday, the odds workflow tries again
+  (a few times a day) and locks the traffic forecasts if the data arrive inside the lock window.
+- Traffic forecasts that cannot be locked because PortWatch published no new week are listed in `forecast_skipped.csv`
+  (`traffic_data_missing`).
+- ISO week 53 keeps its number, is compared with week 52 of the reference years and of the year before, and can start a
+  traffic forecast (it had no normal, so it was ignored). Past forecasts and scores do not change.
+- Cancelled sailings: the year was read as the number of sailings. The count is now empty when Drewry gives only the rate.
+
 ## v0.2 (15 Dec 2026, first locked forecast Thursday 17 Dec 2026)
 
 - First version scored live. Every Thursday its 12 forecasts are appended to `data/model/forecast_log.csv`

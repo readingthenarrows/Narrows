@@ -51,11 +51,12 @@ def _weekly(df: pd.DataFrame) -> pd.DataFrame:
 def build() -> pd.DataFrame:
     raw = pd.read_csv(CLEAN / "portwatch_straits.csv", dtype=str)
     w = _weekly(raw)
-    w["iso_week"] = w["iso_week"].clip(upper=52)  # fold week 53 into 52
+    # Week 53 (2020, 2026) keeps its number. The reference years have none: it borrows the normal of week 52.
+    w["_ref_week"] = w["iso_week"].clip(upper=52)
 
     ref = w[(w["iso_year"] == 2019) | ((w["iso_year"] == 2023) & (w["iso_week"] <= REF_2023_LAST_WEEK))]
-    normal = ref.groupby(["strait", "iso_week"])["n_total"].mean().rename("normal").reset_index()
-    out = w.merge(normal, on=["strait", "iso_week"], how="left")
+    normal = ref.groupby(["strait", "iso_week"])["n_total"].mean().rename("normal").rename_axis(["strait", "_ref_week"]).reset_index()
+    out = w.merge(normal, on=["strait", "_ref_week"], how="left")
     out["gap_pct"] = (out["n_total"] / out["normal"] - 1) * 100
 
     is_ref = (out["iso_year"] == 2019) | ((out["iso_year"] == 2023) & (out["iso_week"] <= REF_2023_LAST_WEEK))
@@ -72,7 +73,9 @@ def build() -> pd.DataFrame:
 
     out = out.sort_values(["strait", "week_end"])
     out["gap_prev_week_pct"] = out.groupby("strait")["n_total"].pct_change() * 100
-    out["gap_prev_year_pct"] = out.groupby(["strait", "iso_week"])["n_total"].pct_change() * 100
+    year_ago = out[out["iso_week"] <= 52].set_index(["strait", "iso_year", "iso_week"])["n_total"]
+    before = year_ago.reindex(pd.MultiIndex.from_arrays([out["strait"], out["iso_year"] - 1, out["_ref_week"]])).to_numpy()
+    out["gap_prev_year_pct"] = (out["n_total"] / before - 1) * 100
 
     cols = ["week_end", "iso_year", "iso_week", "key", "strait", "n_total", "n_container", "normal",
             "gap_pct", "sigma_pct", "level", "gap_prev_week_pct", "gap_prev_year_pct"]

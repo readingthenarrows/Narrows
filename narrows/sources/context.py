@@ -72,15 +72,16 @@ def cancelled_sailings() -> pd.DataFrame:
     text = re.sub(r"\s+", " ", BeautifulSoup(get(CANCELLED_URL).text, "lxml").get_text(" "))
     text = text.replace("–", "-").replace("—", "-")
     d = re.search(r"Weekly analysis:\s*(\d{1,2} \w{3,9} \d{4})", text)
-    n = re.search(r"(\d+)\s+(?:blank|cancelled)\s+sailings", text, re.I)
+    # "18 Dec 2026 Cancelled Sailings Tracker" is a title: a count is never a year
+    counts = [int(x) for x in re.findall(r"\b(\d{1,3})\s+(?:blank|cancelled)\s+sailings", text, re.I)]
     tot = re.search(r"out of (?:a total of )?(\d+)\s+(?:planned|scheduled)", text, re.I)
-    rate = re.search(r"(\d+)%\s+cancellation rate", text, re.I)
+    rate = re.search(r"(\d+)%\s+(?:cancellation rate|of (?:all )?(?:planned|scheduled) sailings)", text, re.I)
     ane = re.search(r"Asia-(?:North )?Europe(?:\s*/\s*|\s*&\s*|\s+and\s+)Med\w*[^%]{0,40}?(\d+)%", text, re.I)
     wk = re.search(r"week (\d+)[^)]*\)\s*(?:and|to|through)\s*week (\d+)", text, re.I)
-    if not (d and n):
+    if not d or not (counts or rate):  # some weeks Drewry gives the rate only
         raise RuntimeError("Cancelled sailings figures not found on page")
     row = {"date": pd.to_datetime(d.group(1)).strftime("%Y-%m-%d"),
-           "blank_sailings": int(n.group(1)),
+           "blank_sailings": counts[0] if counts else None,
            "scheduled_sailings": int(tot.group(1)) if tot else None,
            "cancellation_rate_pct": int(rate.group(1)) if rate else None,
            "asia_europe_share_pct": int(ane.group(1)) if ane else None,
