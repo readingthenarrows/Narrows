@@ -1,1 +1,5 @@
 model,kind,target,h,week,target_week,status,reason,outcome,rps,rps_no_change,hit
+v0.2,traffic,hormuz,1,2026-12-13,2026-12-20,scored,,stable,0.1346,0.135,0
+v0.2,traffic,suez,1,2026-12-13,2026-12-20,scored,,stable,0.2116,0.1168,0
+v0.2,traffic,bab,1,2026-12-13,2026-12-20,scored,,up,0.1798,0.2727,1
+v0.2,traffic,cape_share,1,2026-12-13,2026-12-20,scored,,stable,0.1766,0.1361,0
