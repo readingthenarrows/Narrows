@@ -1,0 +1,5 @@
+model,kind,target,h,week,target_week,reason,noted_at
+v0.2,freight,shanghai_rotterdam,1,2026-12-24,2026-12-31,thursday_data_missing,2026-12-24T20:34:47Z
+v0.2,freight,shanghai_rotterdam,4,2026-12-24,2027-01-21,thursday_data_missing,2026-12-24T20:34:47Z
+v0.2,freight,shanghai_genoa,1,2026-12-24,2026-12-31,thursday_data_missing,2026-12-24T20:34:47Z
+v0.2,freight,shanghai_genoa,4,2026-12-24,2027-01-21,thursday_data_missing,2026-12-24T20:34:47Z
