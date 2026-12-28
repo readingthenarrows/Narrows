@@ -1,7 +1,7 @@
 {
-  "_last_run": "2026-12-28T16:53:57Z",
+  "_last_run": "2026-12-28T17:20:09Z",
   "alerts": {
-    "at": "2026-12-28T16:52:23Z",
+    "at": "2026-12-28T17:20:09Z",
     "core": false,
     "ok": true,
     "rows": 2490
@@ -85,15 +85,15 @@
     "ok": false
   },
   "portwatch_straits": {
-    "at": "2026-12-28T16:45:39Z",
+    "at": "2026-12-28T17:20:09Z",
     "core": true,
-    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (11054 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
+    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (7301 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
     "ok": false
   },
   "prediction_markets": {
-    "at": "2026-12-28T16:53:57Z",
-    "core": false,
+    "at": "2026-12-28T17:17:59Z",
+    "core": true,
     "ok": true,
-    "rows": 719
+    "rows": 743
   }
 }
