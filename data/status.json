@@ -1,64 +1,64 @@
 {
-  "_last_run": "2026-12-30T10:43:07Z",
+  "_last_run": "2026-12-30T14:32:21Z",
   "alerts": {
-    "at": "2026-12-29T22:44:42Z",
+    "at": "2026-12-30T14:30:14Z",
     "core": false,
     "ok": true,
     "rows": 2496
   },
   "bunker": {
-    "at": "2026-12-29T15:13:09Z",
+    "at": "2026-12-30T14:28:38Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-29T15:13:10Z",
+    "at": "2026-12-30T14:30:14Z",
     "core": false,
-    "ok": true,
-    "rows": 1
+    "error": "HTTP 429 for https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker",
+    "ok": false
   },
   "drewry": {
-    "at": "2026-12-29T15:02:12Z",
+    "at": "2026-12-30T14:23:02Z",
     "core": false,
-    "ok": true,
-    "rows": 5
+    "error": "from_akshare: 'NoneType' object is not subscriptable; from_page: HTTP 429 for https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry",
+    "ok": false
   },
   "drewry_press": {
-    "at": "2026-12-29T15:02:41Z",
+    "at": "2026-12-30T14:23:33Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-29T15:13:10Z",
+    "at": "2026-12-30T14:30:14Z",
     "core": false,
     "ok": true,
     "rows": 3490
   },
   "ec_futures": {
-    "at": "2026-12-29T15:03:14Z",
+    "at": "2026-12-30T14:24:05Z",
     "core": true,
     "ok": true,
-    "rows": 814
+    "rows": 815
   },
   "harpex": {
-    "at": "2026-12-29T15:13:09Z",
+    "at": "2026-12-30T14:28:37Z",
     "core": false,
     "ok": true,
     "rows": 4
   },
   "markets": {
-    "at": "2026-12-29T15:13:01Z",
+    "at": "2026-12-30T14:28:28Z",
     "core": true,
     "ok": true,
     "rows": 73
   },
   "news_articles": {
-    "at": "2026-12-29T15:13:04Z",
+    "at": "2026-12-30T14:28:32Z",
     "core": false,
     "ok": true,
-    "rows": 52
+    "rows": 35
   },
   "news_events_history": {
     "at": "2026-11-10T09:51:52Z",
@@ -67,10 +67,10 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-29T15:13:07Z",
+    "at": "2026-12-30T14:28:35Z",
     "core": false,
     "ok": true,
-    "rows": 1082
+    "rows": 1081
   },
   "news_recent_15d": {
     "at": "2026-11-10T09:52:28Z",
@@ -79,21 +79,21 @@
     "rows": 1322
   },
   "portwatch_ports": {
-    "at": "2026-12-29T15:13:00Z",
+    "at": "2026-12-30T14:28:28Z",
     "core": false,
-    "error": "PortWatch ports returned no rows",
-    "ok": false
+    "ok": true,
+    "rows": 135
   },
   "portwatch_straits": {
-    "at": "2026-12-29T22:44:42Z",
+    "at": "2026-12-30T14:27:20Z",
     "core": true,
-    "ok": true,
-    "rows": 160
+    "error": "{'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (6011 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}",
+    "ok": false
   },
   "prediction_markets": {
-    "at": "2026-12-30T10:43:07Z",
-    "core": true,
+    "at": "2026-12-30T14:32:21Z",
+    "core": false,
     "ok": true,
-    "rows": 700
+    "rows": 726
   }
 }

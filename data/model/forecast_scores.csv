@@ -3,3 +3,7 @@ v0.2,traffic,hormuz,1,2026-12-13,2026-12-20,scored,,stable,0.1346,0.135,0
 v0.2,traffic,suez,1,2026-12-13,2026-12-20,scored,,stable,0.2116,0.1168,0
 v0.2,traffic,bab,1,2026-12-13,2026-12-20,scored,,up,0.1798,0.2727,1
 v0.2,traffic,cape_share,1,2026-12-13,2026-12-20,scored,,stable,0.1766,0.1361,0
+v0.2,traffic,hormuz,1,2026-12-20,2026-12-27,scored,,down,0.3174,0.255,0
+v0.2,traffic,suez,1,2026-12-20,2026-12-27,scored,,up,0.1831,0.299,1
+v0.2,traffic,bab,1,2026-12-20,2026-12-27,scored,,down,0.08,0.2677,1
+v0.2,traffic,cape_share,1,2026-12-20,2026-12-27,scored,,down,0.1929,0.2757,1
