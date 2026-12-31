@@ -1,64 +1,64 @@
 {
-  "_last_run": "2026-12-31T19:56:26Z",
+  "_last_run": "2026-12-31T21:33:55Z",
   "alerts": {
-    "at": "2026-12-31T14:34:56Z",
+    "at": "2026-12-31T21:31:49Z",
     "core": false,
     "ok": true,
     "rows": 2496
   },
   "bunker": {
-    "at": "2026-12-31T14:34:55Z",
+    "at": "2026-12-31T21:30:12Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-31T14:34:56Z",
+    "at": "2026-12-31T21:31:48Z",
     "core": false,
-    "ok": true,
-    "rows": 1
+    "error": "HTTP 429 for https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker",
+    "ok": false
   },
   "drewry": {
-    "at": "2026-12-31T14:33:42Z",
+    "at": "2026-12-31T21:29:03Z",
     "core": true,
     "ok": true,
-    "rows": 5
+    "rows": 0
   },
   "drewry_press": {
-    "at": "2026-12-31T14:34:12Z",
+    "at": "2026-12-31T21:29:33Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-31T14:34:56Z",
+    "at": "2026-12-31T21:31:48Z",
     "core": false,
     "ok": true,
     "rows": 3500
   },
   "ec_futures": {
-    "at": "2026-12-31T14:34:46Z",
+    "at": "2026-12-31T21:30:00Z",
     "core": true,
     "ok": true,
     "rows": 816
   },
   "harpex": {
-    "at": "2026-12-31T14:34:55Z",
+    "at": "2026-12-31T21:30:11Z",
     "core": false,
     "ok": true,
     "rows": 4
   },
   "markets": {
-    "at": "2026-12-31T14:34:47Z",
+    "at": "2026-12-31T21:30:02Z",
     "core": true,
     "ok": true,
     "rows": 71
   },
   "news_articles": {
-    "at": "2026-12-31T14:34:50Z",
+    "at": "2026-12-31T21:30:05Z",
     "core": false,
     "ok": true,
-    "rows": 66
+    "rows": 76
   },
   "news_events_history": {
     "at": "2026-11-10T09:51:52Z",
@@ -67,10 +67,10 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-31T14:34:53Z",
+    "at": "2026-12-31T21:30:09Z",
     "core": false,
     "ok": true,
-    "rows": 1083
+    "rows": 1084
   },
   "news_recent_15d": {
     "at": "2026-11-10T09:52:28Z",
@@ -79,20 +79,20 @@
     "rows": 1322
   },
   "portwatch_ports": {
-    "at": "2026-12-31T14:34:46Z",
+    "at": "2026-12-31T21:30:01Z",
     "core": false,
     "ok": true,
     "rows": 0
   },
   "portwatch_straits": {
-    "at": "2026-12-31T14:34:46Z",
+    "at": "2026-12-31T21:30:01Z",
     "core": true,
     "ok": true,
     "rows": 144
   },
   "prediction_markets": {
-    "at": "2026-12-31T19:56:26Z",
-    "core": true,
+    "at": "2026-12-31T21:33:55Z",
+    "core": false,
     "ok": true,
     "rows": 726
   }
