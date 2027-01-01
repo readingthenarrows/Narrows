@@ -1,64 +1,64 @@
 {
-  "_last_run": "2027-01-01T08:56:59Z",
+  "_last_run": "2027-01-01T15:01:54Z",
   "alerts": {
-    "at": "2026-12-31T21:31:49Z",
+    "at": "2027-01-01T14:59:47Z",
     "core": false,
     "ok": true,
     "rows": 2496
   },
   "bunker": {
-    "at": "2026-12-31T21:30:12Z",
+    "at": "2027-01-01T14:59:46Z",
     "core": false,
     "ok": true,
     "rows": 2
   },
   "cancelled_sailings": {
-    "at": "2026-12-31T21:31:48Z",
+    "at": "2027-01-01T14:59:47Z",
     "core": false,
-    "error": "HTTP 429 for https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker",
-    "ok": false
+    "ok": true,
+    "rows": 1
   },
   "drewry": {
-    "at": "2026-12-31T21:29:03Z",
+    "at": "2027-01-01T14:58:37Z",
     "core": true,
     "ok": true,
     "rows": 0
   },
   "drewry_press": {
-    "at": "2026-12-31T21:29:33Z",
+    "at": "2027-01-01T14:59:06Z",
     "core": false,
     "ok": true,
     "rows": 233
   },
   "drewry_weekly": {
-    "at": "2026-12-31T21:31:48Z",
+    "at": "2027-01-01T14:59:47Z",
     "core": false,
     "ok": true,
     "rows": 3500
   },
   "ec_futures": {
-    "at": "2026-12-31T21:30:00Z",
+    "at": "2027-01-01T14:59:38Z",
     "core": true,
     "ok": true,
     "rows": 816
   },
   "harpex": {
-    "at": "2026-12-31T21:30:11Z",
+    "at": "2027-01-01T14:59:46Z",
     "core": false,
     "ok": true,
     "rows": 4
   },
   "markets": {
-    "at": "2026-12-31T21:30:02Z",
+    "at": "2027-01-01T14:59:39Z",
     "core": true,
     "ok": true,
-    "rows": 71
+    "rows": 67
   },
   "news_articles": {
-    "at": "2026-12-31T21:30:05Z",
+    "at": "2027-01-01T14:59:42Z",
     "core": false,
     "ok": true,
-    "rows": 76
+    "rows": 60
   },
   "news_events_history": {
     "at": "2026-11-10T09:51:52Z",
@@ -67,10 +67,10 @@
     "rows": 145274
   },
   "news_events_recent": {
-    "at": "2026-12-31T21:30:09Z",
+    "at": "2027-01-01T14:59:44Z",
     "core": false,
     "ok": true,
-    "rows": 1084
+    "rows": 1082
   },
   "news_recent_15d": {
     "at": "2026-11-10T09:52:28Z",
@@ -79,21 +79,21 @@
     "rows": 1322
   },
   "portwatch_ports": {
-    "at": "2026-12-31T21:30:01Z",
+    "at": "2027-01-01T14:59:38Z",
     "core": false,
     "ok": true,
     "rows": 0
   },
   "portwatch_straits": {
-    "at": "2026-12-31T21:30:01Z",
+    "at": "2027-01-01T14:59:38Z",
     "core": true,
     "ok": true,
-    "rows": 144
+    "rows": 136
   },
   "prediction_markets": {
-    "at": "2027-01-01T08:56:59Z",
-    "core": true,
+    "at": "2027-01-01T15:01:54Z",
+    "core": false,
     "ok": true,
-    "rows": 722
+    "rows": 758
   }
 }
